@@ -1,4 +1,4 @@
-# X 投稿予定（2026-11-30 〜 12-26）
+# X 投稿予定（2026-11-29 〜 12-28）
 
 > 作成：2026-11-28。X の予約投稿（投稿を書く画面の下のカレンダーの印）で、日時を決めて入れる。
 > 英語は **日本時間の朝8時**（アメリカの夕方〜夜）、日本語は **夜20時**。土曜は `#ScreenshotSaturday`（開発者が画面を見せ合う日）に合わせる。
@@ -8,19 +8,20 @@
 | # | 日付 | 話題 | 画像 |
 |---|---|---|---|
 | 1 | 11/29（日）予約済み | 公開のお知らせ | `gameplay-en.gif` / `gameplay-ja.gif` |
-| 2 | 12/2（水） | 食料がないと英雄は戦えない | `screenshot-2-battle.png` |
-| 3 | 12/5（土） | ボス出現の画面 | `screenshot-3-boss.png` |
-| 4 | 12/7（月） | 協力プレイ（リンクを送るだけ） | `x/04-coop-*.png`（3人が入ったロビー） |
-| 5 | 12/9（水） | 村の若者の転職 | `x/05-promote-*.png`（転職先を選ぶボタン） |
-| 6 | 12/12（土） | ステージ選択と危険度 | `screenshot-4-stages.png` |
-| 7 | 12/14（月） | 凍てつく峠と雪の女王 | `x/07-frozen-*.png`（雪狼などがいる戦闘） |
-| 8 | 12/16（水） | 感想のお願い | `screenshot-1-title.png` |
-| 9 | 12/19（土） | カード図鑑 | `x/09-codex-*.png` |
-| 10 | 12/21（月） | 評価は速さで決まる | `x/10-victory-*.png`（12手番で S と目安の表示） |
-| 11 | 12/23（水） | 戦利品はお金にもなる | `x/11-village-*.png`（村の在庫） |
-| 12 | 12/26（土） | 1か月のお礼 | `cover.png` |
+| 2 | 12/5（土） | 食料がないと英雄は戦えない | `screenshot-2-battle.png` |
+| 3 | 12/7（月） | ボス出現の画面 | `screenshot-3-boss.png` |
+| 4 | 12/9（水） | 協力プレイ（リンクを送るだけ） | `x/04-coop-*.png`（3人が入ったロビー） |
+| 5 | 12/12（土） | 村の若者の転職 | `x/05-promote-*.png`（転職先を選ぶボタン） |
+| 6 | 12/14（月） | ステージ選択と危険度 | `screenshot-4-stages.png` |
+| 7 | 12/16（水） | 凍てつく峠と雪の女王 | `x/07-frozen-*.png`（雪狼などがいる戦闘） |
+| 8 | 12/19（土） | 感想のお願い | `screenshot-1-title.png` |
+| 9 | 12/21（月） | カード図鑑 | `x/09-codex-*.png` |
+| 10 | 12/23（水） | 評価は速さで決まる | `x/10-victory-*.png`（12手番で S と目安の表示） |
+| 11 | 12/26（土） | 戦利品はお金にもなる | `x/11-village-*.png`（村の在庫） |
+| 12 | 12/28（月） | 1か月のお礼 | `cover.png` |
 
-- #10 は「評価を速さで決める」変更が公開版に入ってから（push と itch.io の zip の上げ直しのあと）
+- #10 は「評価を速さで決める」変更が公開版に入ってから（Render・itch.io とも 2026-12-05 に入った）
+- 2026-12-05：#2 を出しそこねたので、#2 以降を1回ずつ後ろにずらした（#12 は 12/28）。`#ScreenshotSaturday` は土曜の回に付け替えた
 - 返信や引用が来たら、その日のうちに返事をする。英語の返事は Claude に下書きを頼める
 
 ---
@@ -52,7 +53,7 @@ https://foodie-quest.onrender.com
 #indiegame #ゲーム制作 #デッキ構築 #ドット絵
 ```
 
-## 2. 12/2（水）食料がないと英雄は戦えない
+## 2. 12/5（土）食料がないと英雄は戦えない
 
 英語：
 
@@ -63,7 +64,7 @@ One hero fights for free. Every extra hero needs food. 🍞
 Bread lets one more hero join, Jerky lets two. Build a deck that can feed a whole party before the monsters reach your village.
 
 https://tauzu.itch.io/foodie-quest
-#indiedev #deckbuilder
+#ScreenshotSaturday #deckbuilder
 ```
 
 日本語：
@@ -74,10 +75,10 @@ FOODIE QUEST の基本ルール：英雄は1人までならタダで戦えるが
 黒パンで1人、干し肉で2人。魔物が村に着く前に、仲間を養えるデッキを作ろう。
 
 https://foodie-quest.onrender.com
-#indiegame #デッキ構築
+#ScreenshotSaturday #indiegame #デッキ構築
 ```
 
-## 3. 12/5（土）ボス出現
+## 3. 12/7（月）ボス出現
 
 英語：
 
@@ -86,7 +87,7 @@ When the boss appears, the march route turns red. 🔴
 
 Its damage carries over between attacks, so the whole party can wear it down turn by turn.
 
-#ScreenshotSaturday #indiedev #pixelart #deckbuilder
+#indiedev #pixelart #deckbuilder
 https://tauzu.itch.io/foodie-quest
 ```
 
@@ -97,11 +98,11 @@ https://tauzu.itch.io/foodie-quest
 
 ボスに与えたダメージは次の手番に残るので、みんなで少しずつ削っていける。
 
-#ScreenshotSaturday #ドット絵 #indiegame
+#ドット絵 #indiegame
 https://foodie-quest.onrender.com
 ```
 
-## 4. 12/7（月）協力プレイ
+## 4. 12/9（水）協力プレイ
 
 英語：
 
@@ -125,7 +126,7 @@ https://foodie-quest.onrender.com
 #indiegame #協力プレイ
 ```
 
-## 5. 12/9（水）村の若者の転職
+## 5. 12/12（土）村の若者の転職
 
 英語：
 
@@ -135,7 +136,7 @@ Every run starts with three humble Village Youths.
 Spend 2 EXP and one can become a Knight, Mage, Hunter, Priest, Thief, Bard… then level up to Lv3. Who will your village's heroes be?
 
 https://tauzu.itch.io/foodie-quest
-#indiedev #deckbuilder #RPG
+#ScreenshotSaturday #indiedev #deckbuilder #RPG
 ```
 
 日本語：
@@ -146,10 +147,10 @@ https://tauzu.itch.io/foodie-quest
 経験値2で騎士・魔法使い・狩人・僧侶・盗賊・吟遊詩人などに転職し、Lv3まで育てられる。あなたの村の英雄は誰になる？
 
 https://foodie-quest.onrender.com
-#indiegame #デッキ構築 #RPG
+#ScreenshotSaturday #indiegame #デッキ構築 #RPG
 ```
 
-## 6. 12/12（土）ステージ選択と危険度
+## 6. 12/14（月）ステージ選択と危険度
 
 英語：
 
@@ -158,7 +159,7 @@ https://foodie-quest.onrender.com
 
 Clear a stage to unlock the next Danger level. There are 5. 🔥
 
-#ScreenshotSaturday #indiedev #deckbuilder
+#indiedev #deckbuilder
 https://tauzu.itch.io/foodie-quest
 ```
 
@@ -169,11 +170,11 @@ https://tauzu.itch.io/foodie-quest
 
 クリアすると、次の危険度に挑める（全5段階）🔥
 
-#ScreenshotSaturday #indiegame #ゲーム制作
+#indiegame #ゲーム制作
 https://foodie-quest.onrender.com
 ```
 
-## 7. 12/14（月）凍てつく峠
+## 7. 12/16（水）凍てつく峠
 
 英語：
 
@@ -197,7 +198,7 @@ https://foodie-quest.onrender.com
 #indiegame #デッキ構築
 ```
 
-## 8. 12/16（水）感想のお願い
+## 8. 12/19（土）感想のお願い
 
 英語：
 
@@ -207,7 +208,7 @@ FOODIE QUEST is a solo project and still in development.
 If you've played it, I'd love to hear what was fun and what was confusing. There's a short feedback form on the title screen ("Send Feedback"). New card ideas welcome!
 
 https://tauzu.itch.io/foodie-quest
-#indiedev #gamedev
+#ScreenshotSaturday #indiedev
 ```
 
 日本語：
@@ -217,10 +218,10 @@ FOODIE QUEST は1人で作っていて、まだ手を入れ続けています。
 
 遊んでくれた方、楽しかったところ・わかりにくかったところを教えてもらえるとうれしいです。タイトル画面の「感想を送る」から答えられます。新しいカードの案も募集中です！
 
-#ゲーム制作 #indiegame
+#ScreenshotSaturday #ゲーム制作 #indiegame
 ```
 
-## 9. 12/19（土）カード図鑑
+## 9. 12/21（月）カード図鑑
 
 英語：
 
@@ -229,7 +230,7 @@ Every card you meet goes into the Card Collection: 25 heroes, 6 foods, 12 weapon
 
 Can you fill it? 📖
 
-#ScreenshotSaturday #pixelart #deckbuilder
+#pixelart #deckbuilder
 https://tauzu.itch.io/foodie-quest
 ```
 
@@ -240,11 +241,11 @@ https://tauzu.itch.io/foodie-quest
 
 全部埋められるかな📖
 
-#ScreenshotSaturday #ドット絵 #indiegame
+#ドット絵 #indiegame
 https://foodie-quest.onrender.com
 ```
 
-## 10. 12/21（月）評価は速さで決まる
+## 10. 12/23（水）評価は速さで決まる
 
 英語：
 
@@ -268,7 +269,7 @@ https://foodie-quest.onrender.com
 #ゲーム制作 #indiegame
 ```
 
-## 11. 12/23（水）戦利品はお金にもなる
+## 11. 12/26（土）戦利品はお金にもなる
 
 英語：
 
@@ -278,7 +279,7 @@ Tip: defeated monsters join your deck as loot. 💰
 Spend them as gold in the village to buy stronger heroes and weapons. Once spent, they're gone, so your deck stays lean.
 
 https://tauzu.itch.io/foodie-quest
-#deckbuilder #indiedev
+#ScreenshotSaturday #deckbuilder #indiedev
 ```
 
 日本語：
@@ -289,10 +290,10 @@ https://tauzu.itch.io/foodie-quest
 村ではお金として使え、強い英雄や武器を買える。使えばなくなるので、デッキも膨らまない。
 
 https://foodie-quest.onrender.com
-#デッキ構築 #indiegame
+#ScreenshotSaturday #デッキ構築 #indiegame
 ```
 
-## 12. 12/26（土）1か月のお礼
+## 12. 12/28（月）1か月のお礼
 
 （数字は投稿の前に Issue #1 で確かめて入れる。確かめられないときは数字の文を消す）
 
@@ -303,7 +304,7 @@ One month since FOODIE QUEST went public. Thank you to everyone who played! 🍞
 
 [N] people have started a game so far. I'm reading every comment and feedback form. More updates next year.
 
-#ScreenshotSaturday #indiedev
+#indiedev
 https://tauzu.itch.io/foodie-quest
 ```
 
@@ -314,6 +315,6 @@ FOODIE QUEST を公開して1か月。遊んでくれたみなさん、ありが
 
 これまでに[N]人が遊んでくれました。感想はすべて読んでいます。来年も更新していきます。
 
-#ScreenshotSaturday #indiegame
+#indiegame
 https://foodie-quest.onrender.com
 ```
