@@ -31,6 +31,8 @@ type JoinReply = { ok: true; code: string; playerId: string; token: string } | {
 type Reply = { ok: true } | { ok: false; error: string };
 
 const SESSION_KEY = "deckbuild.room.v1";
+/** サーバーが起きるのを待つ長さ */
+const WAKE_MS = 90_000;
 
 export function loadSession(): Session | null {
   try {
@@ -90,7 +92,23 @@ export class Online {
     return this.socket.connected;
   }
 
-  private ask<T>(event: string, ...args: unknown[]): Promise<T> {
+  /** つながるまで待つ（最大 ms）。Render の無料サーバーは止まっていると、起きるまで1分ほどかかる */
+  private waitConnected(ms: number): Promise<boolean> {
+    if (this.socket.connected) return Promise.resolve(true);
+    return new Promise((ok) => {
+      const done = (v: boolean) => {
+        clearTimeout(timer);
+        this.socket.off("connect", onConnect);
+        ok(v);
+      };
+      const onConnect = () => done(true);
+      const timer = setTimeout(() => done(false), ms);
+      this.socket.on("connect", onConnect);
+    });
+  }
+
+  private async ask<T>(event: string, ...args: unknown[]): Promise<T> {
+    if (!(await this.waitConnected(WAKE_MS))) return { ok: false, error: t("server.unreachable") } as T;
     return new Promise((ok) => {
       this.socket.timeout(8000).emit(event, ...args, (err: Error | null, r: T) => {
         ok(err ? ({ ok: false, error: t("server.unreachable") } as T) : r);

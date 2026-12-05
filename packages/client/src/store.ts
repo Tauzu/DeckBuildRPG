@@ -106,6 +106,8 @@ interface Store {
   removeFx(id: number): void;
   showDetail(detail: Store["detail"]): void;
 
+  /** サーバーにつなぎ始める（止まっていれば起こす）。名前を入れているあいだに起きるよう、ロビーを開いたら呼ぶ */
+  wakeServer(): void;
   createRoom(name: string, stageId: string, danger: number): Promise<string | null>;
   joinRoom(code: string, name: string): Promise<string | null>;
   setRoomStage(stageId: string, danger: number): Promise<string | null>;
@@ -471,6 +473,10 @@ export const useStore = create<Store>()((set, get) => {
 
     removeFx(id) {
       set((st) => ({ fx: st.fx.filter((f) => f.id !== id) }));
+    },
+
+    wakeServer() {
+      net();
     },
 
     createRoom(name, stageId, danger) {

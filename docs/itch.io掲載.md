@@ -163,7 +163,7 @@ Hi! I'm the solo developer of FOODIE QUEST, a small deckbuilding RPG.
 
 Monsters march toward your village every turn. You either visit the village to buy cards and level up heroes, or fight an enemy on the march route. The twist: only one hero fights for free, and every extra hero needs food. Defeated monsters become loot in your deck that you can spend as gold.
 
-• Solo, or online co-op for up to 4 players (share a room link, no account needed)
+• Solo, or online co-op for up to 4 players (share a room link, no account needed). Co-op runs on a free server, so the first room may take up to a minute to start.
 • 6 stages with different bosses, 5 Danger levels, achievements and a card collection
 • English / Japanese
 

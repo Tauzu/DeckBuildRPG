@@ -325,6 +325,7 @@ export const en: Messages = {
   "lobby.joinButton": "Join",
   "lobby.room": "Room",
   "lobby.disconnected": "Lost connection to the server. Reconnecting…",
+  "lobby.waking": "Connecting to the server… It runs on a free server, so it can take up to a minute to wake up the first time.",
   "lobby.inviteLink": "Invite link (opening it joins instantly)",
   "lobby.inviteLinkLabel": "Invite link",
   "lobby.copyLink": "Copy Link",

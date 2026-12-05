@@ -1,5 +1,5 @@
 // ルーム待機（仕様書 9.2、10.1）。ルームを作る・参加する・開始する
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { inviteUrl } from "../invite.js";
 import { isUnlocked, maxDangerFor } from "../progress.js";
 import { reg, useStore } from "../store.js";
@@ -25,6 +25,15 @@ function EnterRoom() {
   const [code, setCode] = useState(inviteCode ?? "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const connected = useStore((s) => s.online);
+  const wakeServer = useStore((s) => s.wakeServer);
+  useEffect(() => wakeServer(), [wakeServer]);
+  // すぐつながるとき（Render 版はふつうそう）は、案内を一瞬だけ見せないよう、少し待ってから出す
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(true), 1500);
+    return () => clearTimeout(id);
+  }, []);
 
   // 最初に選んでおくステージ：解放済みのうち、2人以上で遊べる一番先のステージ
   const firstStage =
@@ -89,6 +98,11 @@ function EnterRoom() {
           </button>
         </section>
       </div>
+      {slow && !connected && !error && (
+        <p className="dialog-note lobby-waking" role="status">
+          {t("lobby.waking")}
+        </p>
+      )}
       {error && (
         <p className="lobby-error" role="alert">
           {error}

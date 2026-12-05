@@ -328,6 +328,7 @@ export const ja = {
   "lobby.joinButton": "参加する",
   "lobby.room": "ルーム",
   "lobby.disconnected": "サーバーとの接続が切れています。再接続しています…",
+  "lobby.waking": "サーバーにつないでいます…（無料のサーバーなので、止まっていると起きるまで1分ほどかかります）",
   "lobby.inviteLink": "招待リンク（開くとすぐ参加できる）",
   "lobby.inviteLinkLabel": "招待リンク",
   "lobby.copyLink": "リンクをコピー",
