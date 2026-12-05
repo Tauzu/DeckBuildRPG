@@ -1,14 +1,15 @@
-# 毎朝9時（日本時間）に、前日の GoatCounter の数を Issue「毎日の数」にコメントする
+# 毎朝9時（日本時間）に、GoatCounter の数を Issue「毎日の数」にコメントする
+# Actions の実行は数時間遅れることがあるので、「前日」ではなく「最後に書いた日の次の日から前日まで」を書く（抜けと重なりを防ぐ）
 # 必要なもの：リポジトリの Secrets に GOATCOUNTER_TOKEN（GoatCounter の API の鍵。読むだけの権限でよい）
 name: daily-stats
 
 on:
   schedule:
-    - cron: "0 0 * * *" # UTC 0時 = 日本時間 9時
+    - cron: "0 0 * * *" # UTC 0時 = 日本時間 9時（実際は遅れることが多い）
   workflow_dispatch:
     inputs:
       day:
-        description: "集める日（YYYY-MM-DD、日本時間）。空なら前日"
+        description: "集める日（YYYY-MM-DD、日本時間）。空なら、最後に書いた日の次の日から前日まで"
         required: false
 
 permissions:
@@ -18,11 +19,18 @@ permissions:
 jobs:
   stats:
     runs-on: ubuntu-latest
+    env:
+      TITLE: 毎日の数（GoatCounter）
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Find the issue
+        run: |
+          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
+          echo "NUM=$NUM" >> "$GITHUB_ENV"
       - name: Collect stats
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
@@ -32,17 +40,30 @@ jobs:
             echo "::warning::GOATCOUNTER_TOKEN が登録されていないので、数を集めない"
             exit 0
           fi
-          node scripts/stats-report.mjs $DAY > report.md
+          if [ -n "$DAY" ]; then
+            node scripts/stats-report.mjs "$DAY" > report.md
+          else
+            LAST=""
+            if [ -n "$NUM" ]; then
+              gh api "repos/${{ github.repository }}/issues/$NUM/comments" --paginate --jq '.[].body' > comments.txt
+              LAST=$(node -e 'import("./scripts/stats-report.mjs").then(m => console.log(m.lastReportedDay([require("fs").readFileSync("comments.txt", "utf8")]) ?? ""))')
+            fi
+            echo "最後に書いた日：${LAST:-（なし）}"
+            if [ -n "$LAST" ]; then
+              node scripts/stats-report.mjs --after "$LAST" > report.md
+            else
+              node scripts/stats-report.mjs > report.md
+            fi
+          fi
           cat report.md
       - name: Comment on the issue
-        if: hashFiles('report.md') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          TITLE="毎日の数（GoatCounter）"
-          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
+          if [ ! -s report.md ]; then
+            echo "新しい日がないので、コメントしない"
+            exit 0
+          fi
           if [ -z "$NUM" ]; then
-            URL=$(gh issue create --title "$TITLE" --body "毎朝9時（日本時間）に、前日の数をこの Issue にコメントします（.github/workflows/stats.yml）。")
+            URL=$(gh issue create --title "$TITLE" --body "毎朝9時（日本時間）に、前日までの数をこの Issue にコメントします（.github/workflows/stats.yml）。")
             NUM=${URL##*/}
           fi
           gh issue comment "$NUM" --body-file report.md

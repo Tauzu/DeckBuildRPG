@@ -1,5 +1,7 @@
 // GoatCounter から前日（日本時間）の数を集め、Markdown のまとめを出力する（収益化ロードマップ：統計の自動化）
 // 使い方：GOATCOUNTER_TOKEN=... node scripts/stats-report.mjs [YYYY-MM-DD]  （日付を省くと日本時間の前日）
+//         GOATCOUNTER_TOKEN=... node scripts/stats-report.mjs --after YYYY-MM-DD  （その次の日から前日までを1日ずつ。最大14日）
+//         新しい日がなければ何も出力しない。Actions の実行は数時間遅れることがあるので、毎朝これで抜けと重なりを防ぐ
 // 出力：標準出力に Markdown。GitHub Actions がこれを Issue にコメントする（.github/workflows/stats.yml）
 import { pathToFileURL } from "node:url";
 
@@ -16,6 +18,25 @@ export function jstDayRange(day) {
 /** 日本時間の前日（YYYY-MM-DD） */
 export function yesterdayJst(now = Date.now()) {
   return new Date(now + JST - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/** after の次の日から until までの日付（YYYY-MM-DD）。多すぎるときは新しい方から max 日 */
+export function daysAfter(after, until, max = 14) {
+  const DAY = 24 * 60 * 60 * 1000;
+  const days = [];
+  for (let t = Date.parse(`${after}T00:00:00Z`) + DAY; t <= Date.parse(`${until}T00:00:00Z`); t += DAY) {
+    days.push(new Date(t).toISOString().slice(0, 10));
+  }
+  return days.slice(-max);
+}
+
+/** Issue のコメント本文から、いちばん新しく書いた日（### YYYY-MM-DD）。なければ null */
+export function lastReportedDay(bodies) {
+  let last = null;
+  for (const b of bodies) {
+    for (const m of b.matchAll(/^### (\d{4}-\d{2}-\d{2})/gm)) if (!last || m[1] > last) last = m[1];
+  }
+  return last;
 }
 
 /** stats/hits の行から、開いた・遊び始めた・最後まで遊んだ の数をまとめる */
@@ -87,7 +108,16 @@ async function api(path, params, token) {
 async function main() {
   const token = process.env.GOATCOUNTER_TOKEN;
   if (!token) throw new Error("GOATCOUNTER_TOKEN がありません");
-  const day = process.argv[2] ?? yesterdayJst();
+  const args = process.argv.slice(2);
+  const i = args.indexOf("--after");
+  const days = i >= 0 && args[i + 1] ? daysAfter(args[i + 1], yesterdayJst()) : [args[0] ?? yesterdayJst()];
+  const parts = [];
+  for (const day of days) parts.push(await report(day, token));
+  if (parts.length > 0) console.log(parts.join("\n\n---\n\n"));
+}
+
+/** その日（日本時間）のまとめの Markdown */
+async function report(day, token) {
   const { start, end } = jstDayRange(day);
   const notes = [];
   // 全体の人数（ページと出来事の合計）
@@ -114,7 +144,7 @@ async function main() {
   } catch (e) {
     notes.push(`どこから来たか：取れなかった（${e.message}）`);
   }
-  console.log(toMarkdown(day, summarize(hits), refs, total, notes));
+  return toMarkdown(day, summarize(hits), refs, total, notes);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
