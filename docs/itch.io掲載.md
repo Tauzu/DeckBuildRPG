@@ -154,26 +154,40 @@ It's still in development, so I'd love to hear what's confusing or what feels of
 FOODIE QUEST – a free browser co-op deckbuilder where your heroes need food to fight (solo or 1–4 players). Looking for feedback!
 ```
 
-本文：
+本文（r/playmygame の決まりの書式。2026-12-05 にユーザーが貼った書式に合わせた。Description は100語以上）：
 
 ```
-Play free in your browser: https://tauzu.itch.io/foodie-quest
+Game Title: FOODIE QUEST
 
-Hi! I'm the solo developer of FOODIE QUEST, a small deckbuilding RPG.
+Playable Link: https://tauzu.itch.io/foodie-quest
 
-Monsters march toward your village every turn. You either visit the village to buy cards and level up heroes, or fight an enemy on the march route. The twist: only one hero fights for free, and every extra hero needs food. Defeated monsters become loot in your deck that you can spend as gold.
+Platform: Browser (desktop and mobile)
 
-• Solo, or online co-op for up to 4 players (share a room link, no account needed). Co-op runs on a free server, so the first room may take up to a minute to start.
+Description:
+FOODIE QUEST is a small deckbuilding RPG you can play solo or in online co-op with up to 4 players.
+
+Monsters march toward your village every turn. On your turn you either visit the village to buy cards and level up your heroes, or fight an enemy on the march route. The twist: only one hero fights for free, and every extra hero needs food. Defeated monsters become loot in your deck that you can spend as gold. Damage you deal to the boss stays, so you can wear it down over several turns.
+
+• Solo, or online co-op (share a room link, no account needed). Co-op runs on a free server, so the first room may take up to a minute to start.
 • 6 stages with different bosses, 5 Danger levels, achievements and a card collection
+• Win faster to earn an S rank
 • English / Japanese
 
-Things I'd especially like feedback on:
+It's still in development, and I'd especially like feedback on:
 1. Did the tutorial make the rules clear?
 2. Did the food → hero limit feel interesting or just restrictive?
 3. Which stage did you stop at, and why?
 
-Thanks for playing!
+Free to Play Status:
+[x] Free to play
+[ ] Demo/Key available
+[ ] Paid
+
+Involvement: I'm the solo developer. I designed the game and its rules and built it myself, with the help of an AI coding assistant (Claude) for the programming and the 16×16 pixel sprites.
 ```
+
+- 投稿したあと、Flair（分類のラベル）で Browser / Web にあたるものを付ける（書式の Platform の欄の決まり）
+- Involvement の AI の一文：決まり3（嘘を書かない）に合わせて正直に書いた。外すかどうかはユーザーが決める
 
 ### Reddit：r/deckbuildinggames
 
