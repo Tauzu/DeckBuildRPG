@@ -1,7 +1,7 @@
 // 自動進行：手番の終了、敵の進軍、次の手番、勝敗（設計書 2.4、仕様書 5.1・5.4・7章）
 import { type Ctx, currentPlayer, drawCards, forgetEnemy, isFreshlyFrozen } from "./context.js";
 import { enqueueEffect, processNextEffect } from "./effects.js";
-import type { GameResult, GameState, Rank } from "./types.js";
+import type { CardInstance, GameResult, GameState, Rank } from "./types.js";
 
 /** プレイヤーの操作が必要になるまで、または入力待ち・終了まで進める */
 export function advance(ctx: Ctx): void {
@@ -84,7 +84,47 @@ function endTurn(ctx: Ctx): void {
 }
 
 /**
+ * 1マスに入れる敵は原則1体（仕様書 5.4）。マス from から集落に向かって、最初の空いたマスの番号を返す。
+ * 空きがなければ -1（集落に着く）
+ */
+export function freeSquareFrom(route: GameState["route"], from: number): number {
+  for (let i = Math.max(0, from); i < route.length; i++) if (route[i]!.length === 0) return i;
+  return -1;
+}
+
+/**
+ * 敵をマス from に置く。ふさがっていれば、空いたマスまで進めて置く。空きがなければ集落に着く（arriveAtVillage）。
+ * 置いたマスの番号を返す（着いたときは -1）
+ */
+export function placeOnRoute(ctx: Ctx, card: CardInstance, from: number): number {
+  const at = freeSquareFrom(ctx.s.route, from);
+  if (at < 0) arriveAtVillage(ctx, card);
+  else ctx.s.route[at]!.push(card);
+  return at;
+}
+
+/** 敵が集落に着く（仕様書 5.4 の2）。ボスなら敗北。それ以外は侵攻力の分だけ耐久値を減らし、0以下なら敗北 */
+export function arriveAtVillage(ctx: Ctx, enemy: CardInstance): void {
+  const s = ctx.s;
+  if (s.result) return;
+  const def = ctx.reg.enemy(enemy.defId);
+  if (def.isBoss) {
+    ctx.events.push({ type: "enemyArrived", uid: enemy.uid, defId: enemy.defId, damage: 0, villageHp: s.villageHp });
+    endGame(ctx, "lose", "bossArrived");
+    return;
+  }
+  const damage = def.invasion ?? 0;
+  s.villageHp -= damage;
+  s.trash.push(enemy);
+  delete s.enemyDamage[enemy.uid];
+  forgetEnemy(s, enemy.uid);
+  ctx.events.push({ type: "enemyArrived", uid: enemy.uid, defId: enemy.defId, damage, villageHp: s.villageHp });
+  if (s.villageHp <= 0) endGame(ctx, "lose", "villageDestroyed");
+}
+
+/**
  * 移動と集落への到達（仕様書 5.4 の1・2）。疾走は2マス。
+ * 1マスに1体まで：行き先がふさがっていれば、空いたマスまで進む（前の敵を飛び越える）。空きがなければ集落に着く。
  * 凍結したばかりの敵は動かず、凍結したまま「解けかけ」になる（次の手番も攻撃するとダメージ +2）。
  * 解けかけの敵は、凍結が解けて動く。
  */
@@ -92,16 +132,22 @@ function moveEnemies(ctx: Ctx): void {
   const s = ctx.s;
   const last = s.route.length - 1;
   const moves: { uid: string; from: number; to: number }[] = [];
-  const arrived: (typeof s.route)[number] = [];
+  const arrived: CardInstance[] = [];
   const newRoute: typeof s.route = s.route.map(() => []);
+  // 動かない敵（凍結したばかり）が先にマスをふさぐ
+  s.route.forEach((square, i) => {
+    for (const c of square) if (isFreshlyFrozen(s, c.uid)) newRoute[i]!.push(c);
+  });
   // 集落に近いマスから順に処理する（到達の順番もその順）
   for (let i = last; i >= 0; i--) {
     for (const c of s.route[i] ?? []) {
-      const steps = isFreshlyFrozen(s, c.uid) ? 0 : ctx.reg.enemy(c.defId).traits.includes("sprint") ? 2 : 1;
-      const to = i + steps;
-      if (steps > 0) moves.push({ uid: c.uid, from: i, to });
-      if (to > last) arrived.push(c);
-      else newRoute[to]!.push(c);
+      if (isFreshlyFrozen(s, c.uid)) continue;
+      const steps = ctx.reg.enemy(c.defId).traits.includes("sprint") ? 2 : 1;
+      const free = i + steps > last ? -1 : freeSquareFrom(newRoute, i + steps);
+      const to = free < 0 ? Math.max(last + 1, i + steps) : free;
+      moves.push({ uid: c.uid, from: i, to });
+      if (free < 0) arrived.push(c);
+      else newRoute[free]!.push(c);
     }
   }
   s.route = newRoute;
@@ -111,22 +157,8 @@ function moveEnemies(ctx: Ctx): void {
   s.thawing = [...s.frozen];
 
   for (const enemy of arrived) {
-    const def = ctx.reg.enemy(enemy.defId);
-    if (def.isBoss) {
-      ctx.events.push({ type: "enemyArrived", uid: enemy.uid, defId: enemy.defId, damage: 0, villageHp: s.villageHp });
-      endGame(ctx, "lose", "bossArrived");
-      return;
-    }
-    const damage = def.invasion ?? 0;
-    s.villageHp -= damage;
-    s.trash.push(enemy);
-    delete s.enemyDamage[enemy.uid];
-    forgetEnemy(s, enemy.uid);
-    ctx.events.push({ type: "enemyArrived", uid: enemy.uid, defId: enemy.defId, damage, villageHp: s.villageHp });
-    if (s.villageHp <= 0) {
-      endGame(ctx, "lose", "villageDestroyed");
-      return;
-    }
+    arriveAtVillage(ctx, enemy);
+    if (s.result) return;
   }
 }
 
@@ -142,15 +174,14 @@ function queueOnMarch(ctx: Ctx): void {
   }
 }
 
-/** 公開（仕様書 5.4 の4） */
+/** 公開（仕様書 5.4 の4）。1マス目がふさがっていれば、空いたマスまで進めて置く。空きがなければ集落に着く（公開時の能力は使わない） */
 function revealEnemy(ctx: Ctx): void {
   const s = ctx.s;
   const card = s.enemyDeck.shift();
   if (!card) return;
-  const first = s.route[0];
-  if (!first) throw new Error("進軍ルートがありません");
-  first.push(card);
+  if (s.route.length === 0) throw new Error("進軍ルートがありません");
   ctx.events.push({ type: "enemyRevealed", uid: card.uid, defId: card.defId });
+  if (placeOnRoute(ctx, card, 0) < 0) return;
   const def = ctx.reg.enemy(card.defId);
   if (def.onReveal) enqueueEffect(ctx, def.onReveal, card.uid, null);
 }

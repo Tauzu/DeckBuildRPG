@@ -14,7 +14,7 @@ export function PlayedCards() {
   const equipped = new Set(Object.values(equips));
   const byUid = new Map(cur.field.map((c) => [c.uid, c]));
   const type = (c: CardInstance) => reg.get(c.defId).type;
-  const card = (c: CardInstance) => <Card key={c.uid} defId={c.defId} small />;
+  const card = (c: CardInstance) => <Card key={c.uid} defId={c.defId} small animated={type(c) === "hero"} />;
 
   const foods = cur.field.filter((c) => type(c) === "food");
   const heroes = cur.field.filter((c) => type(c) === "hero");

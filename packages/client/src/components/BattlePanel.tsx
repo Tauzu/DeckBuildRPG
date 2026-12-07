@@ -38,7 +38,7 @@ export function BattlePanel() {
     <section className="battle-panel panel">
       <h2>{who}</h2>
       <div className="battle-body">
-        <Card defId={target.defId} hp={enemyHp(view, def)} damage={view.enemyDamage[target.uid]} highlight="target" />
+        <Card defId={target.defId} hp={enemyHp(view, def)} damage={view.enemyDamage[target.uid]} highlight="target" animated />
         <div className="battle-numbers">
           <div className="battle-row">
             <span>{t("battle.hp")}</span>

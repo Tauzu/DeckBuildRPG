@@ -34,13 +34,33 @@ export const PixelArt = memo(function PixelArt({
   size,
   className,
   silhouette,
+  frame2,
 }: {
   sprite: Sprite;
   size?: number;
   className?: string;
   /** 影絵にするときの色（図鑑のまだ見ていないカード） */
   silhouette?: string;
+  /** 2コマ目。渡すと1コマ目と交互に出す（アニメーション） */
+  frame2?: Sprite | null | undefined;
 }) {
+  const draw = (sp: Sprite) => toPaths(sp).map((p) => <path key={p.color} d={p.d} fill={silhouette ?? p.color} />);
+  if (frame2) {
+    return (
+      <svg
+        className={`${className ?? ""} px-anim`}
+        viewBox="0 0 16 16"
+        width={size}
+        height={size}
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g className="px-f1">{draw(sprite)}</g>
+        <g className="px-f2">{draw(frame2)}</g>
+      </svg>
+    );
+  }
   return (
     <svg
       className={className}
@@ -51,9 +71,7 @@ export const PixelArt = memo(function PixelArt({
       aria-hidden="true"
       focusable="false"
     >
-      {toPaths(sprite).map((p) => (
-        <path key={p.color} d={p.d} fill={silhouette ?? p.color} />
-      ))}
+      {draw(sprite)}
     </svg>
   );
 });

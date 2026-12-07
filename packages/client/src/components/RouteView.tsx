@@ -49,6 +49,7 @@ export function RouteView() {
                     key={c.uid}
                     defId={c.defId}
                     small
+                    animated
                     uid={c.uid}
                     hp={enemyHp(view, def)}
                     damage={view.enemyDamage[c.uid]}
@@ -128,6 +129,11 @@ function useMarchMotion(ref: React.RefObject<HTMLDivElement | null>, route: unkn
     const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!before || reduced || typeof cards[0]?.animate !== "function") return;
     const delay = marched ? 450 : 0; // 撃破の演出が終わるのを待ってから動く
+    // 1マス分の距離（2マス以上動いた敵は、前の敵を飛び越えたように跳ねさせる）
+    const sq = box.querySelectorAll<HTMLElement>(".route-square");
+    const a = sq[0]?.getBoundingClientRect();
+    const b = sq[1]?.getBoundingClientRect();
+    const step = a && b ? Math.hypot(b.left - a.left, b.top - a.top) : Infinity;
     for (const el of cards) {
       const was = before.get(el.dataset.uid!);
       const at = now.get(el.dataset.uid!)!;
@@ -135,6 +141,18 @@ function useMarchMotion(ref: React.RefObject<HTMLDivElement | null>, route: unkn
         const dx = was.x - at.x;
         const dy = was.y - at.y;
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        if (marched && Math.hypot(dx, dy) > step * 1.5) {
+          // 疾走や、ふさがったマスを越えるとき：前の敵を飛び越えて、弧を描いて着く
+          el.animate(
+            [
+              { transform: `translate(${dx}px, ${dy}px)`, zIndex: 3 },
+              { transform: `translate(${dx / 2}px, ${dy / 2 - 56}px) rotate(-8deg) scale(1.12)`, zIndex: 3, offset: 0.5 },
+              { transform: "none", zIndex: 3 },
+            ],
+            { duration: 650, delay, easing: "steps(10, end)", fill: "backwards" },
+          );
+          continue;
+        }
         el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
           duration: 500,
           delay,

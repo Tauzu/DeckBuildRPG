@@ -3124,6 +3124,8 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  /* 名前の長さで枠の大きさが変わらないよう、幅を決めておく（長い名前は … で切る） */
+  width: 112px;
   padding: 8px 10px 4px;
   background: #0b0e24;
   border: 3px solid var(--accent);
@@ -3144,7 +3146,7 @@ textarea {
 .stamp-toast-name {
   font-size: 0.8rem;
   color: var(--ink);
-  max-width: 96px;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3183,6 +3185,7 @@ textarea {
 
   .stamp-toast {
     --stamp-from: -40px;
+    width: 84px;
   }
 
   .stamp-toast-art {
@@ -3239,4 +3242,37 @@ textarea {
 
 .title-lang select {
   font: inherit;
+}
+
+/* ---------- ドット絵の2コマアニメーション（敵・場に出した英雄） ---------- */
+.px-anim .px-f2 {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .px-anim .px-f1 {
+    animation: px-frame-a 1.2s steps(1, end) infinite;
+  }
+
+  .px-anim .px-f2 {
+    animation: px-frame-b 1.2s steps(1, end) infinite;
+  }
+}
+
+@keyframes px-frame-a {
+  0% {
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes px-frame-b {
+  0% {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
 }

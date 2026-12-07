@@ -1,8 +1,9 @@
 // 村効果・敵の能力の処理（設計書 2.6、仕様書 5.5）
 import { type Ctx, drawCards, playerById } from "./context.js";
 import { randomInt } from "./rng.js";
+import { arriveAtVillage, freeSquareFrom } from "./flow.js";
 import { targetCandidates } from "./rules.js";
-import type { Effect, QueuedEffect } from "./types.js";
+import type { CardInstance, Effect, QueuedEffect } from "./types.js";
 
 type Result = "done" | "waiting";
 type Handler<K extends Effect["kind"]> = (ctx: Ctx, effect: Extract<Effect, { kind: K }>, q: QueuedEffect) => Result;
@@ -94,18 +95,27 @@ const handlers: { [K in Effect["kind"]]: Handler<K> } = {
     const s = ctx.s;
     const last = s.route.length - 1;
     const moves: { uid: string; from: number; to: number }[] = [];
-    // 集落に近いマスから順に1マス進める。公開された本人と、5マス目の敵は動かない
+    // 集落に近いマスから順に1マス進める。公開された本人と、5マス目の敵は動かない。
+    // 1マスに1体まで：行き先がふさがっていれば空いたマスまで進み、空きがなければ集落に着く
+    const arrived: CardInstance[] = [];
     for (let i = last - 1; i >= 0; i--) {
       const square = s.route[i]!;
-      const stay = square.filter((c) => c.uid === q.sourceUid);
       const go = square.filter((c) => c.uid !== q.sourceUid);
-      for (const c of go) moves.push({ uid: c.uid, from: i, to: i + 1 });
-      s.route[i] = stay;
-      s.route[i + 1]!.push(...go);
+      s.route[i] = square.filter((c) => c.uid === q.sourceUid);
+      for (const c of go) {
+        const to = freeSquareFrom(s.route, i + 1);
+        moves.push({ uid: c.uid, from: i, to: to < 0 ? last + 1 : to });
+        if (to < 0) arrived.push(c);
+        else s.route[to]!.push(c);
+      }
     }
     s.frozen = [];
     s.thawing = [];
     if (moves.length > 0) ctx.events.push({ type: "enemyMoved", moves });
+    for (const c of arrived) {
+      arriveAtVillage(ctx, c);
+      if (s.result) break;
+    }
     return "done";
   },
 

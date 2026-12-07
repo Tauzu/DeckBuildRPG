@@ -1,7 +1,7 @@
 import type { CardDef } from "@deckbuild/core";
 import type { ReactNode } from "react";
 import { PixelArt } from "../art/PixelArt.js";
-import { spriteFor } from "../art/sprites.js";
+import { frame2For, spriteFor } from "../art/sprites.js";
 import { useLongPress } from "../hooks.js";
 import { reg, useStore } from "../store.js";
 import { affinityText, cardName, packText, battleEffectText, cardTitle, describeEffect, describeTrait, describeWeaponAbility, resistText } from "../text.js";
@@ -22,6 +22,8 @@ interface Props {
   /** 護衛に守られていて選べない敵 */
   guarded?: boolean | undefined;
   small?: boolean;
+  /** 絵を2コマで動かす（進軍ルートの敵・場に出した英雄）。凍結中は止める */
+  animated?: boolean;
   /** 進軍の演出で、同じカードの位置を追うための ID（敵カードに渡す） */
   uid?: string | undefined;
   /** マウスを乗せたときの説明（クリックすると何が起きるか）。押せないときは disabledReason を出す */
@@ -37,7 +39,7 @@ export function frozenText(state: FrozenState): string {
   return t(`frozen.${state}`);
 }
 
-export function Card({ defId, onClick, disabledReason, highlight, hp, damage, frozen, guarded, small, uid, hint, badge, children }: Props) {
+export function Card({ defId, onClick, disabledReason, highlight, hp, damage, frozen, guarded, small, animated, uid, hint, badge, children }: Props) {
   const def = reg.get(defId);
   const clickable = !!onClick && !disabledReason;
   const classes = [
@@ -84,7 +86,7 @@ export function Card({ defId, onClick, disabledReason, highlight, hp, damage, fr
           {def.cost !== null && <span className="card-cost" title={t("card.cost")}>{def.cost}</span>}
         </div>
         <div className="card-name">{cardTitle(def)}</div>
-        <CardArt def={def} />
+        <CardArt def={def} animated={animated && !frozen} />
         <CardBody def={def} hp={hp} damage={damage} />
         <div className="card-foot">
           <span className="card-gold" title={t("card.goldValue")}>
@@ -197,12 +199,13 @@ function CardBody({ def, hp, damage }: { def: CardDef; hp?: number | undefined; 
 }
 
 /** カードの絵（ドット絵） */
-function CardArt({ def }: { def: CardDef }) {
-  const sprite = spriteFor(def.id, def.type === "hero" ? def.heroId : undefined);
+function CardArt({ def, animated }: { def: CardDef; animated?: boolean }) {
+  const heroId = def.type === "hero" ? def.heroId : undefined;
+  const sprite = spriteFor(def.id, heroId);
   if (!sprite) return null;
   return (
     <div className="card-art">
-      <PixelArt sprite={sprite} />
+      <PixelArt sprite={sprite} frame2={animated ? frame2For(def.id, heroId) : null} />
     </div>
   );
 }

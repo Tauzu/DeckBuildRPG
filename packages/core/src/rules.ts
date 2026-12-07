@@ -173,14 +173,15 @@ export function targetCandidates(s: GameState, reg: CardRegistry, mode: "freeze"
       if (reg.enemy(c.defId).isBoss) continue;
       // 解けかけの敵は、凍結し直せる
       if (mode === "freeze" && s.frozen.includes(c.uid) && !s.thawing.includes(c.uid)) continue;
-      if (mode === "push" && i === 0) continue;
+      // 後退：1マス目の敵と、1つ砦側のマスがふさがっている敵は選べない（1マスに1体まで）
+      if (mode === "push" && (i === 0 || s.route[i - 1]!.length > 0)) continue;
       list.push(c.uid);
     }
   });
   return list;
 }
 
-/** 場に出している武器に、撃破に失敗すると凍結する能力（chill）があるか */
+/** 場に出している武器に、攻撃のあと敵1体を凍結する能力（chill）があるか */
 export function hasChill(s: GameState, reg: CardRegistry): boolean {
   if (s.turn?.action !== "battle") return false;
   const p = s.players[s.currentPlayer];

@@ -14,7 +14,7 @@ import {
   takeCard,
 } from "./context.js";
 import { enqueueEffect } from "./effects.js";
-import { endGame } from "./flow.js";
+import { endGame, placeOnRoute } from "./flow.js";
 import { battleAttackers, bonusExpOnDefeat, calcDamage, cardsGold, enemyHp, frozenBonus, guardedUids, hasChill } from "./rules.js";
 import type { Action, CardInstance, Effect, PlayerState } from "./types.js";
 
@@ -282,21 +282,20 @@ function confirmAttack(ctx: Ctx): void {
     forgetEnemy(s, target.uid);
   } else if (keep && total > 0) s.enemyDamage[target.uid] = prevDamage + total;
 
-  if (!defeated) {
-    // 撃破に失敗したときの効果：chill の武器で凍結（仕様書 5.3.3）
-    if (!def.isBoss && hasChill(s, ctx.reg) && !isFreshlyFrozen(s, target.uid)) {
-      freezeEnemy(s, target.uid);
-      ctx.events.push({ type: "enemyFrozen", uid: target.uid, defId: target.defId });
-    }
-  }
+  // 霜の杖（chill）：攻撃のあと（撃破してもしなくても）、ボス以外の敵を1体選んで凍結する（仕様書 5.3.3）。
+  // ボスを倒して勝ったときは使わない。選ぶのは撃破後のレベルアップより先
+  const chill = hasChill(s, ctx.reg) && !(defeated && def.isBoss);
 
   if (defeated) {
     takeCard(square, target.uid);
-    // 分裂：split の敵は、倒すと必ず1マス目に分身を出す（仕様書 5.3.3）
+    // 分裂：split の敵は、倒すと「倒したマス」と「その1つ砦側のマス」に分身を1体ずつ出す（仕様書 5.3.3）。
+    // ふさがっていれば空いたマスまで進めて置き、空きがなければ集落に着く
     if (def.traits.includes("split") && def.splitInto) {
-      const child = newCard(s, def.splitInto);
-      s.route[0]!.push(child);
-      ctx.events.push({ type: "enemySplit", parentUid: target.uid, uid: child.uid, defId: child.defId });
+      for (const at of [squareIndex, Math.max(0, squareIndex - 1)]) {
+        const child = newCard(s, def.splitInto);
+        ctx.events.push({ type: "enemySplit", parentUid: target.uid, uid: child.uid, defId: child.defId });
+        placeOnRoute(ctx, child, at);
+      }
     }
     if (s.config.lootToDeck) p.discard.push(target);
     else s.trash.push(target);
@@ -309,11 +308,14 @@ function confirmAttack(ctx: Ctx): void {
       endGame(ctx, "win", "bossDefeated");
       return;
     }
+    if (s.result) return; // 分身が集落に着いて負けた
+    if (chill) enqueueEffect(ctx, { kind: "freeze", count: 1 }, target.uid, p.id);
     if (s.config.levelUpAfterBattle) {
       s.step = { kind: "afterBattle" };
       return;
     }
   }
+  if (!defeated && chill) enqueueEffect(ctx, { kind: "freeze", count: 1 }, target.uid, p.id);
   s.step = { kind: "turnEnd", defeated };
 }
 

@@ -32,7 +32,7 @@ describe("凍結（仕様書 5.4・5.5）", () => {
 
     s = act(s, "p1", { type: "endVisit" }).state;
     expect(square(s, b.uid)).toBe(2); // 動かない
-    expect(square(s, a.uid)).toBe(2); // 凍結していない敵は進む
+    expect(square(s, a.uid)).toBe(3); // 凍結していない敵は進む（2マス目は凍結した敵がふさいでいるので、飛び越える）
     // 1人でも次の手番に凍結中の敵を攻撃できるよう、進軍のあとも凍結は残る（解けかけ）
     expect(s.frozen).toEqual([b.uid]);
     expect(s.thawing).toEqual([b.uid]);
@@ -177,14 +177,32 @@ describe("分裂（仕様書 5.3.3）と霜の杖（chill）", () => {
     return confirmAndFinish(t).state;
   }
 
-  it("スライムを倒すと、1マス目に小スライムが出る（倒すたびに必ず）。倒せなかったときは出ない", () => {
+  /** 攻撃を確定するところまで（進軍の前で止める） */
+  function attackOnly(s: ReturnType<typeof start>, targetUid: string, heroDef: string, weaponDef?: string) {
+    const ids = ["food_bread", heroDef, ...(weaponDef ? [weaponDef] : [])];
+    let t = act(setHand(s, 0, ids), "p1", { type: "chooseBattle", targetUid }).state;
+    t = act(t, "p1", { type: "playFood", uid: uidOf(hand(t), "food_bread") }).state;
+    t = act(t, "p1", { type: "playHero", uid: uidOf(hand(t), heroDef) }).state;
+    if (weaponDef) t = act(t, "p1", { type: "equip", weaponUid: uidOf(hand(t), weaponDef), heroUid: uidOf(t.players[0]!.field, heroDef) }).state;
+    return act(t, "p1", { type: "confirmAttack" }).state;
+  }
+
+  it("スライムを倒すと、倒したマスとその1つ砦側のマスに小スライムが1体ずつ出る。倒せなかったときは出ない", () => {
     const slime = placeEnemy(start(), 3, "enemy_slime");
     const failed = attack(slime.state, slime.uid, ["hero_youth_0"]);
     expect(failed.route.flat().filter((c) => c.defId === "enemy_slimeling")).toHaveLength(0);
-    const killed = attack(slime.state, slime.uid, ["hero_knight_3", "food_bread"]);
+    const killed = attackOnly(slime.state, slime.uid, "hero_knight_3");
     expect(killed.route.flat().some((c) => c.uid === slime.uid)).toBe(false);
-    // 手番が終わった進軍で小スライムは1マス進む
-    expect(killed.route.flat().filter((c) => c.defId === "enemy_slimeling")).toHaveLength(1);
+    const lings = (i: number) => killed.route[i]!.filter((c) => c.defId === "enemy_slimeling").length;
+    expect([lings(2), lings(3)]).toEqual([1, 1]);
+    expect(killed.route.flat().filter((c) => c.defId === "enemy_slimeling")).toHaveLength(2);
+  });
+
+  it("1マス目でスライムを倒すと、小スライムは1マス目と、空いている次のマスに出る（1マスに1体まで）", () => {
+    const slime = placeEnemy(start(), 0, "enemy_slime");
+    const other = placeEnemy(slime.state, 1, "enemy_goblin");
+    const killed = attackOnly(other.state, slime.uid, "hero_knight_3");
+    expect(killed.route.map((sq) => sq.map((c) => c.defId))).toEqual([["enemy_slimeling"], ["enemy_goblin"], ["enemy_slimeling"], [], []]);
   });
 
   it("凍結中の敵へのダメージは+2（ダメージが1以上のときだけ）", () => {
@@ -213,18 +231,31 @@ describe("分裂（仕様書 5.3.3）と霜の杖（chill）", () => {
     expect(s.route.flat().filter((c) => c.defId === "enemy_slimeling")).toHaveLength(0);
   });
 
-  it("霜の杖：撃破に失敗した敵を凍結する。撃破したときは凍結しない", () => {
-    const wolf = placeEnemy(start(), 1, "enemy_orc");
-    const s = attack(wolf.state, wolf.uid, ["hero_mage_1", "weapon_frost"]);
-    expect(square(s, wolf.uid)).toBe(1); // 進軍しても凍結で動かない
-    const kill = placeEnemy(start(), 1, "enemy_goblin");
-    const k = attack(kill.state, kill.uid, ["hero_mage_1", "weapon_frost"]);
-    expect(k.frozen).toEqual([]);
+  it("霜の杖：撃破したあと、ルート上の好きな敵1体を選んで凍結する（撃破後のレベルアップより先）", () => {
+    const goblin = placeEnemy(start(), 1, "enemy_goblin");
+    const orc = placeEnemy(goblin.state, 3, "enemy_orc");
+    let s = attackOnly(orc.state, goblin.uid, "hero_mage_1", "weapon_frost");
+    expect(s.route.flat().some((c) => c.uid === goblin.uid)).toBe(false);
+    expect(s.pending).toMatchObject({ kind: "target", mode: "freeze", uids: [orc.uid] });
+    s = act(s, "p1", { type: "chooseTarget", targetUid: orc.uid }).state;
+    expect(s.frozen).toEqual([orc.uid]);
+    if (s.step.kind === "afterBattle") s = act(s, "p1", { type: "finishBattle" }).state;
+    expect(s.step.kind).not.toBe("battle");
   });
 
-  it("霜の杖はボスを凍結できない", () => {
+  it("霜の杖：撃破に失敗したときも、敵1体を選んで凍結する（狙った敵でもよい）", () => {
+    const orc = placeEnemy(start(), 1, "enemy_orc");
+    let s = attackOnly(orc.state, orc.uid, "hero_youth_0", "weapon_frost");
+    expect(s.route.flat().some((c) => c.uid === orc.uid)).toBe(true);
+    expect(s.pending).toMatchObject({ kind: "target", mode: "freeze" });
+    s = act(s, "p1", { type: "chooseTarget", targetUid: orc.uid }).state;
+    expect(square(s, orc.uid)).toBe(1); // 進軍しても凍結で動かない
+  });
+
+  it("霜の杖はボスを凍結できない（ボスしかいなければ何も起きない）", () => {
     const boss = placeEnemy(start(), 1, "enemy_dragon");
-    const s = attack(boss.state, boss.uid, ["hero_mage_1", "weapon_frost"]);
+    const s = attackOnly(boss.state, boss.uid, "hero_mage_1", "weapon_frost");
+    expect(s.pending?.kind).not.toBe("target");
     expect(s.frozen).toEqual([]);
   });
 });
@@ -274,5 +305,58 @@ describe("ステージ5「凍てつく峠」", () => {
       expect(s.village.stacks["weapon_frost"]).toHaveLength(4);
       expect(s.enemyDeck.some((c) => c.defId === "enemy_snow_queen")).toBe(true);
     }
+  });
+});
+
+describe("1マスに1体まで（仕様書 5.4）", () => {
+  const ids = (s: ReturnType<typeof start>) => s.route.map((sq) => sq.map((c) => c.defId));
+
+  it("進軍の行き先がふさがっていれば、空いたマスまで進む（凍結した敵を飛び越える）", () => {
+    const a = placeEnemy(start(), 1, "enemy_goblin");
+    const b = placeEnemy(a.state, 2, "enemy_orc");
+    const s0 = mutate(b.state, (d) => {
+      d.frozen.push(b.uid);
+      d.enemyDeck = [];
+    });
+    const s = pass(s0).state;
+    expect(square(s, b.uid)).toBe(2);
+    expect(square(s, a.uid)).toBe(3);
+  });
+
+  it("空いたマスがなければ集落に着く", () => {
+    let st = start();
+    const uids: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      const r = placeEnemy(st, i, "enemy_goblin");
+      st = r.state;
+      uids.push(r.uid);
+    }
+    st = mutate(st, (d) => {
+      d.frozen.push(uids[4]!, uids[3]!);
+      d.enemyDeck = [];
+    });
+    const s = pass(st).state;
+    // 4・5マス目は凍結で動かず、3マス目の敵は行き先がないので集落に着く
+    expect(s.route.flat()).toHaveLength(4);
+    expect(s.villageHp).toBe(st.villageHp - reg.enemy("enemy_goblin").invasion!);
+    expect(square(s, uids[0]!)).toBe(1);
+    expect(square(s, uids[1]!)).toBe(2);
+  });
+
+  it("公開した敵は、1マス目がふさがっていれば空いたマスに置く", () => {
+    const a = placeEnemy(start(), 0, "enemy_goblin");
+    const s0 = mutate(a.state, (d) => {
+      d.frozen.push(a.uid);
+      d.enemyDeck = cards("enemy_orc");
+    });
+    const s = pass(s0).state;
+    expect(ids(s)).toEqual([["enemy_goblin"], ["enemy_orc"], [], [], []]);
+  });
+
+  it("後退：1つ砦側のマスがふさがっている敵は選べない", () => {
+    const a = placeEnemy(start(), 1, "enemy_goblin");
+    const b = placeEnemy(a.state, 2, "enemy_orc");
+    const s = playFrost(b.state, "hero_frost_1");
+    expect(s.pending).toMatchObject({ kind: "target", mode: "push", uids: [a.uid] });
   });
 });

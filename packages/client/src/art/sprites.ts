@@ -860,3 +860,53 @@ export function spriteFor(defId: string, heroId?: string): Sprite | null {
 }
 
 export const ALL_SPRITES = { ...HERO_SPRITES, ...CARD_SPRITES, fort: fortSprite, village: villageSprite };
+
+// ---------------------------------------------------------------------------
+// アニメーション（2コマ）。敵と場に出した英雄に使う
+
+/** 手で描いた2コマ目（あればこちらを使う）。キーは spriteFor と同じ（英雄は heroId、それ以外はカードID） */
+export const FRAME2_SPRITES: Record<string, Sprite> = {};
+
+/** 浮いている敵（全体を上下させる）。それ以外は足元を残して体を1ドット沈める（息をしているように見せる） */
+const FLOATING = new Set(["enemy_ghost", "enemy_wraith_queen", "enemy_gargoyle", "enemy_snow_queen", "curse"]);
+
+const frame2Cache = new WeakMap<Sprite, Sprite>();
+
+/** 2コマ目を作る */
+export function makeSecondFrame(sprite: Sprite, floating: boolean): Sprite {
+  const hit = frame2Cache.get(sprite);
+  if (hit) return hit;
+  const h = sprite.length;
+  const w = sprite[0]?.length ?? 16;
+  const blank = ".".repeat(w);
+  const rows = sprite.map((r) => r);
+  const painted = rows.map((r) => /[^.]/.test(r));
+  const top = painted.indexOf(true);
+  const bottom = painted.lastIndexOf(true);
+  let out: string[];
+  if (top < 0) out = rows;
+  else if (floating) {
+    // 全体を1ドット下げる（いちばん下が切れないよう、下に余白があるときだけ）
+    out = bottom < h - 1 ? [blank, ...rows.slice(0, h - 1)] : [...rows.slice(1), blank];
+  } else {
+    // 上から6割（頭と胴）を1ドット下げ、足元はそのまま。境目は上の絵を優先して重ねる
+    const cut = top + Math.max(1, Math.floor((bottom - top + 1) * 0.6));
+    out = rows.map((r, y) => {
+      if (y > cut) return r;
+      const upper = y === 0 ? blank : rows[y - 1]!;
+      if (y < cut) return upper;
+      return [...r].map((ch, x) => (upper[x] !== "." ? upper[x]! : ch)).join("");
+    });
+  }
+  frame2Cache.set(sprite, out);
+  return out;
+}
+
+/** カードの2コマ目。手で描いたものがなければ自動で作る */
+export function frame2For(defId: string, heroId?: string): Sprite | null {
+  const key = heroId ?? defId;
+  const own = FRAME2_SPRITES[key];
+  if (own) return own;
+  const base = spriteFor(defId, heroId);
+  return base ? makeSecondFrame(base, FLOATING.has(defId)) : null;
+}

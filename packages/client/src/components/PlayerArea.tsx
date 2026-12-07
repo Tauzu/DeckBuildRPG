@@ -166,7 +166,7 @@ function FieldCard({ card }: { card: CardInstance }) {
   ) : null;
 
   return (
-    <Card defId={card.defId} small onClick={onClick} disabledReason={reason} hint={hint} highlight={highlight} badge={badge}>
+    <Card defId={card.defId} small animated={def.type === "hero"} onClick={onClick} disabledReason={reason} hint={hint} highlight={highlight} badge={badge}>
       {view.step.kind === "afterBattle" ? <GrowthButtons card={card} /> : null}
     </Card>
   );
