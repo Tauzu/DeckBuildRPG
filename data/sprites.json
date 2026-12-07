@@ -1,0 +1,1335 @@
+{
+  "palette": {
+    "k": {
+      "color": "#2a2117",
+      "name": "輪郭"
+    },
+    "x": {
+      "color": "#141010",
+      "name": "黒"
+    },
+    "o": {
+      "color": "#f1c9a0",
+      "name": "肌"
+    },
+    "h": {
+      "color": "#6b3d1e",
+      "name": "髪"
+    },
+    "y": {
+      "color": "#e8b923",
+      "name": "金"
+    },
+    "s": {
+      "color": "#c3cbd4",
+      "name": "鋼"
+    },
+    "S": {
+      "color": "#7d8794",
+      "name": "暗い鋼"
+    },
+    "w": {
+      "color": "#f6f2e6",
+      "name": "白"
+    },
+    "e": {
+      "color": "#ddd6c2",
+      "name": "骨"
+    },
+    "r": {
+      "color": "#c0402c",
+      "name": "赤"
+    },
+    "R": {
+      "color": "#7a2016",
+      "name": "暗い赤"
+    },
+    "b": {
+      "color": "#4a72c4",
+      "name": "青"
+    },
+    "B": {
+      "color": "#25427e",
+      "name": "暗い青"
+    },
+    "g": {
+      "color": "#5c9c40",
+      "name": "緑"
+    },
+    "G": {
+      "color": "#2f5a22",
+      "name": "暗い緑"
+    },
+    "l": {
+      "color": "#b6e07a",
+      "name": "明るい緑"
+    },
+    "p": {
+      "color": "#8a58b8",
+      "name": "紫"
+    },
+    "P": {
+      "color": "#4b2a6e",
+      "name": "暗い紫"
+    },
+    "n": {
+      "color": "#9a6532",
+      "name": "木"
+    },
+    "N": {
+      "color": "#5a3618",
+      "name": "暗い木"
+    },
+    "c": {
+      "color": "#7fdcec",
+      "name": "光"
+    },
+    "f": {
+      "color": "#f0902a",
+      "name": "炎"
+    },
+    "m": {
+      "color": "#d07a62",
+      "name": "肉"
+    },
+    "u": {
+      "color": "#d0923e",
+      "name": "パンの皮"
+    },
+    "U": {
+      "color": "#8e5a22",
+      "name": "パンの皮（濃い）"
+    },
+    "i": {
+      "color": "#f6d894",
+      "name": "パンの切れ目"
+    },
+    "q": {
+      "color": "#b85a2e",
+      "name": "焼いた肉"
+    },
+    "Q": {
+      "color": "#6e2c14",
+      "name": "焼いた肉（濃い）"
+    },
+    "j": {
+      "color": "#ec9c60",
+      "name": "肉のつや"
+    },
+    "t": {
+      "color": "#8c8c8c",
+      "name": "石"
+    },
+    "T": {
+      "color": "#555a60",
+      "name": "石（濃い）"
+    },
+    "a": {
+      "color": "#b04a3a",
+      "name": "屋根"
+    },
+    "z": {
+      "color": "#3d6b2a",
+      "name": "草"
+    }
+  },
+  "sprites": {
+    "youth": {
+      "frames": [
+        [
+          "................",
+          "................",
+          ".....yyyyyy.....",
+          "...yyyyyyyyyy...",
+          ".....hooooh.....",
+          ".....okooko.....",
+          ".....oooooo.....",
+          "......oooo......",
+          "....nnnnnnnn....",
+          "...nnnnnnnnnn...",
+          "..o.nnnnnnnn.o..",
+          "....nnNNNNnn....",
+          "....bbb..bbb....",
+          "....bb....bb....",
+          "...NNN....NNN...",
+          "................"
+        ]
+      ]
+    },
+    "knight": {
+      "frames": [
+        [
+          ".......rr.......",
+          "......rr........",
+          ".....ssss.......",
+          "....ssssss....y.",
+          "....sSkkSs....s.",
+          "....ssssss....s.",
+          ".....SssS.....s.",
+          "...ssssssss...s.",
+          "..sSssssssSs..s.",
+          "..s.ssrrss.s.yyy",
+          "..o.ssrrss.o..n.",
+          "....ssssss......",
+          "....sS..Ss......",
+          "....ss..ss......",
+          "....SS..SS......",
+          "...kkk..kkk....."
+        ]
+      ]
+    },
+    "mage": {
+      "frames": [
+        [
+          ".......B......c.",
+          "......BB.....ccc",
+          ".....BBBB.....n.",
+          "....BBBBBB....n.",
+          "...BByyyyBB...n.",
+          ".....oooo.....n.",
+          ".....okko.....n.",
+          ".....oooo.....n.",
+          "....bbbbbb...on.",
+          "...bbbbbbbb..bn.",
+          "...bbbyybbb...n.",
+          "...bbbbbbbb...n.",
+          "...bbbbbbbb...n.",
+          "..bbbbbbbbbb..n.",
+          "..BBBBBBBBBB....",
+          "....kk..kk......"
+        ]
+      ]
+    },
+    "hunter": {
+      "frames": [
+        [
+          "................",
+          ".....GGGG...n...",
+          "....GggggG...n..",
+          "....GooooG...wn.",
+          "....GokkoG...w.n",
+          "....GooooG...w.n",
+          ".....gggg....w.n",
+          "...ggggggggoow.n",
+          "..o.gNNNNgg..w.n",
+          "....ggggggg..w.n",
+          "....ggggggg..wn.",
+          "....gg..gg...n..",
+          "....gg..gg......",
+          "....NN..NN......",
+          "...NNN..NNN.....",
+          "................"
+        ]
+      ]
+    },
+    "priest": {
+      "frames": [
+        [
+          "................",
+          "......wwww......",
+          ".....wwwwww..y..",
+          ".....wooooww.y..",
+          ".....okkoow.yyy.",
+          ".....oooo....y..",
+          "....wwwwwww..n..",
+          "...wwwyywwww.n..",
+          "...wwyyyywwwon..",
+          "...wwwyywwww.n..",
+          "...wwwyywwww.n..",
+          "...wwwwwwwww.n..",
+          "..wwwwwwwwwww...",
+          "..eeeeeeeeeee...",
+          "....kk...kk.....",
+          "................"
+        ]
+      ]
+    },
+    "thief": {
+      "frames": [
+        [
+          "................",
+          ".....PPPP.......",
+          "....PPPPPP......",
+          "....PxxxxP......",
+          "....PokkoP......",
+          "....PooooP......",
+          ".....PPPP.......",
+          "...PPpppPPP.....",
+          "..o.PpppPP.o....",
+          "....PPyPPP..s...",
+          "....PPPPPP.s....",
+          "....PP..PP.y....",
+          "....PP..PP......",
+          "....xx..xx......",
+          "...xxx..xxx.....",
+          "................"
+        ]
+      ]
+    },
+    "bard": {
+      "frames": [
+        [
+          "..........w.....",
+          "......rrrrw.....",
+          ".....rrrrrr.....",
+          "....rrrrrrrr....",
+          ".....oooo.......",
+          ".....okko.......",
+          ".....oooo.......",
+          "....yyyyyy......",
+          "...yyyyyyyy..nn.",
+          "..o.yyyyyy..nNNn",
+          "....rrrrrr..onNn",
+          "....yy..yy...nn.",
+          "....yy..yy......",
+          "....NN..NN......",
+          "...NNN..NNN.....",
+          "................"
+        ]
+      ]
+    },
+    "militia": {
+      "frames": [
+        [
+          "..............n.",
+          "......SSSS....n.",
+          ".....ssssss...s.",
+          ".....SssssS...n.",
+          ".....okkkko...n.",
+          ".....oooooo...n.",
+          "......oooo....n.",
+          "...nnnnnnnn...n.",
+          "..onnnnnnnnnonn.",
+          "....nnyynn....n.",
+          "....nnnnnn....n.",
+          "....bbbbbb....n.",
+          "....bb..bb....n.",
+          "....NN..NN....N.",
+          "...NNN..NNN.....",
+          "................"
+        ]
+      ]
+    },
+    "frost": {
+      "frames": [
+        [
+          ".....ccc......c.",
+          "....ccwcc....ccc",
+          "...ccbbbbcc...c.",
+          "...cbbbbbbc...n.",
+          "....bokokb....n.",
+          "....booooB....n.",
+          ".....bbbb.....n.",
+          "...wwwwwwww...n.",
+          "..wwwwwwwwww.on.",
+          "..wwwcwwcwww.wn.",
+          "..wwwwwwwwww..n.",
+          "..wwwwwwwwww..n.",
+          "..cwwwwwwwwc..n.",
+          "..bbbbbbbbbb....",
+          "....kk..kk......",
+          "................"
+        ]
+      ]
+    },
+    "weapon_club": {
+      "frames": [
+        [
+          "................",
+          "...........NN...",
+          "..........NnnN..",
+          ".........NnnnN..",
+          "........NnnnN...",
+          ".......NnnN.....",
+          "......NnnN......",
+          ".....NnN........",
+          "....NnN.........",
+          "...NnN..........",
+          "..NnN...........",
+          ".NnN............",
+          ".NN............."
+        ]
+      ]
+    },
+    "weapon_sword": {
+      "frames": [
+        [
+          "..............ss",
+          ".............sws",
+          "............sws.",
+          "...........sws..",
+          "..........sws...",
+          ".........sws....",
+          "........sws.....",
+          "...y...sws......",
+          "....y.sws.......",
+          ".....yws........",
+          "......yy........",
+          ".....nyyy.......",
+          "....nn...y......",
+          "...nn...........",
+          "..yy............"
+        ]
+      ]
+    },
+    "weapon_staff": {
+      "frames": [
+        [
+          "............ll..",
+          "...........llll.",
+          "...........lggl.",
+          "............ll..",
+          "...........n....",
+          "..........nn....",
+          ".........nn.....",
+          "........nn......",
+          ".......nn.......",
+          "......nn........",
+          ".....nn.........",
+          "....nn..........",
+          "...nn...........",
+          "..nn............",
+          ".nn............."
+        ]
+      ]
+    },
+    "weapon_javelin": {
+      "frames": [
+        [
+          "..............s.",
+          ".............sss",
+          "............sss.",
+          "...........Sn...",
+          "..........nn....",
+          ".........nn.....",
+          "........nn......",
+          ".......nn.......",
+          "......nn........",
+          ".....nn.........",
+          "....nn..........",
+          "...nn...........",
+          "..nn............",
+          ".rr............."
+        ]
+      ]
+    },
+    "weapon_bow": {
+      "frames": [
+        [
+          "......nnn.......",
+          ".....n...w......",
+          "....n....w......",
+          "....n....w......",
+          "...n.....w......",
+          "...n.....w......",
+          "...n.ssssssssS..",
+          "...y.....w...SS.",
+          "...n.....w......",
+          "...n.....w......",
+          "...n.....w......",
+          "....n....w......",
+          "....n....w......",
+          ".....n...w......",
+          "......nnn......."
+        ]
+      ]
+    },
+    "weapon_hammer": {
+      "frames": [
+        [
+          "...SSSSSSSSS....",
+          "...SsssssssS....",
+          "...SssyyyssS....",
+          "...SsyyyyysS....",
+          "...SssyyyssS....",
+          "...SsssssssS....",
+          "...SSSSSSSSS....",
+          ".......nn.......",
+          ".......nn.......",
+          ".......nn.......",
+          ".......nn.......",
+          ".......NN.......",
+          ".......nn.......",
+          ".......NN......."
+        ]
+      ]
+    },
+    "weapon_sage": {
+      "frames": [
+        [
+          ".......pp.......",
+          "......pccp......",
+          ".....pcwcp......",
+          "......pccp......",
+          ".......pp.......",
+          "......n..n......",
+          ".......nn.......",
+          ".......nn.......",
+          ".......nn.......",
+          ".......nn.......",
+          "......nn........",
+          ".......nn.......",
+          ".......nn.......",
+          ".......NN......."
+        ]
+      ]
+    },
+    "weapon_axe": {
+      "frames": [
+        [
+          "................",
+          ".....SSS........",
+          "....Sssss.......",
+          "...Ssssssnn.....",
+          "...SsssssNn.....",
+          "...Sssssnn......",
+          "....SssnN.......",
+          ".....Snn........",
+          ".....nn.........",
+          "....nn..........",
+          "...nn...........",
+          "..nn............",
+          ".NN............."
+        ]
+      ]
+    },
+    "weapon_tome": {
+      "frames": [
+        [
+          "................",
+          "................",
+          "...BBBBBBBBBB...",
+          "...BbbbbbbbbBw..",
+          "...BbbbyybbbBw..",
+          "...BbbyccybbBw..",
+          "...BbbyccybbBw..",
+          "...BbbbyybbbBw..",
+          "...BbbbbbbbbBw..",
+          "...BbbbbbbbbBw..",
+          "...BBBBBBBBBBw..",
+          "....wwwwwwwwww.."
+        ]
+      ]
+    },
+    "weapon_amulet": {
+      "frames": [
+        [
+          ".....y....y.....",
+          "......y..y......",
+          ".......yy.......",
+          ".......yy.......",
+          "......yyyy......",
+          ".....yccccy.....",
+          "....yccwwccy....",
+          "....ycwwwwcy....",
+          "....yccwwccy....",
+          ".....yccccy.....",
+          "......yyyy......"
+        ]
+      ]
+    },
+    "weapon_mithril": {
+      "frames": [
+        [
+          "..............cc",
+          ".............cwc",
+          "............cwc.",
+          "...........cwc..",
+          "..........cwc...",
+          ".........cwc....",
+          "........cwc.....",
+          "...y...cwc......",
+          "....y.cwc.......",
+          ".....ywc........",
+          "......yy........",
+          ".....byyy.......",
+          "....bb...y......",
+          "...bb...........",
+          "..yy............"
+        ]
+      ]
+    },
+    "weapon_frost": {
+      "frames": [
+        [
+          "............cc..",
+          "...........cwwc.",
+          "...........cwcc.",
+          "............cc..",
+          "...........n....",
+          "..........nn....",
+          ".........nn.....",
+          "........nn......",
+          ".......nn.......",
+          "......nn........",
+          ".....nn.........",
+          "....nn..........",
+          "...nn...........",
+          "..nn............",
+          ".nn............."
+        ]
+      ]
+    },
+    "food_bread": {
+      "frames": [
+        [
+          "................",
+          "................",
+          "................",
+          "......UUUU......",
+          "....UUuuuuUU....",
+          "...UuuuiuuuuU...",
+          "..UuuuiuuuiuuU..",
+          "..UuuiuuuiuuuU..",
+          ".UuuuuuuiuuuuuU.",
+          ".UuuuuuuuuuuuuU.",
+          ".UUuuuuuuuuuuUU.",
+          "..UUUUUUUUUUUU.."
+        ]
+      ]
+    },
+    "food_jerky": {
+      "frames": [
+        [
+          "................",
+          ".....QQQQQ......",
+          "...QQqqqqqQQ....",
+          "..QqqjjqqqqqQ...",
+          "..QqjjqqqqqqQ...",
+          "..QqjqqqqqqqQ...",
+          "..QqqqqqqqqqQ...",
+          "..QqqqqqqqqQQww.",
+          "...QQqqqqqQwwew.",
+          ".....QQQQQwew...",
+          ".........wew....",
+          "........wew.....",
+          ".......wwew.....",
+          "......weww......",
+          "......ww........"
+        ]
+      ]
+    },
+    "food_wine": {
+      "frames": [
+        [
+          "......SS........",
+          "......gg........",
+          "......gg........",
+          ".....gggg.......",
+          "....gPPPPg......",
+          "....gPPPPg..ww..",
+          "....gwwwwg.wPPw.",
+          "....gPPPPg.wPPw.",
+          "....gPPPPg..ww..",
+          "....gggggg..ww..",
+          "...........wwww."
+        ]
+      ]
+    },
+    "food_feast": {
+      "frames": [
+        [
+          "................",
+          "................",
+          ".....nnnnnn.....",
+          "...nnffffffnn...",
+          "..nffffffffffn.e",
+          "..nffffwfffffnee",
+          "..nffffffffffn..",
+          "...nnnnnnnnnn...",
+          ".wwwwwwwwwwwwww.",
+          "..wwwwwwwwwwww.."
+        ]
+      ]
+    },
+    "food_host": {
+      "frames": [
+        [
+          "................",
+          "................",
+          "................",
+          "......UUUU......",
+          "....UUuuuuUU....",
+          "...UuuuiuuuuU...",
+          "..UuuuiuuuiuuU..",
+          "..UuuiuuuiuuuU..",
+          ".UuuuuuuiuuuuuU.",
+          ".UuuuuuuuuuuuuU.",
+          ".UUuuuuuuuuuuUU.",
+          "..UUUUUUUUUUUU.."
+        ]
+      ]
+    },
+    "food_holy_water": {
+      "frames": [
+        [
+          "......SS........",
+          "......gg........",
+          "......gg........",
+          ".....gggg.......",
+          "....gPPPPg......",
+          "....gPPPPg..ww..",
+          "....gwwwwg.wPPw.",
+          "....gPPPPg.wPPw.",
+          "....gPPPPg..ww..",
+          "....gggggg..ww..",
+          "...........wwww."
+        ]
+      ]
+    },
+    "enemy_goblin": {
+      "frames": [
+        [
+          "................",
+          "..g..gggg..g....",
+          "..gggggggggg....",
+          "...gGkggkGg.....",
+          "...gggggggg.....",
+          "....gwwwwg......",
+          ".....gggg.......",
+          "...nnnnnnnn..s..",
+          "..g.nnnnnn.gs...",
+          "....nnnnnn......",
+          "....gg..gg......",
+          "....gg..gg......",
+          "...GGG..GGG....."
+        ]
+      ]
+    },
+    "enemy_wolf": {
+      "frames": [
+        [
+          "................",
+          "............S...",
+          "...........SSS..",
+          "..........SeeS..",
+          "..S......SSSekS.",
+          "..SS....SSSSSSSx",
+          "...SSSSSSSSSSSS.",
+          "...SeeeeeeeeSS..",
+          "...SSSSSSSSSS...",
+          "...SS.SS..SS.SS.",
+          "...SS.SS..SS.SS.",
+          "...k..k....k..k."
+        ]
+      ]
+    },
+    "enemy_skeleton": {
+      "frames": [
+        [
+          ".....eeeee......",
+          "....eeeeeee.....",
+          "....exxexxe.....",
+          "....eeeeeee.....",
+          ".....exexe......",
+          "......eee.......",
+          "....eeeeeee.....",
+          "...e.e.e.e.e....",
+          "...e.eeeee.e....",
+          ".....e.e.e......",
+          "......eee.......",
+          ".....e...e......",
+          ".....e...e......",
+          "....ee...ee....."
+        ]
+      ]
+    },
+    "enemy_ghost": {
+      "anim": "float",
+      "frames": [
+        [
+          ".....wwwww......",
+          "....wwwwwww.....",
+          "...wwwwwwwww....",
+          "...wwxwwwxww....",
+          "...wwxwwwxww....",
+          "...wwwwwwwww....",
+          "...wwwxxxwww....",
+          "...wwwwwwwww....",
+          "...wwwwwwwww....",
+          "...wwwwwwwww....",
+          "...ww.www.ww....",
+          "...w...w...w...."
+        ]
+      ]
+    },
+    "enemy_shaman": {
+      "frames": [
+        [
+          "...ee...........",
+          "..exxe..........",
+          "..eeee.gggg.....",
+          "...n..gggggg....",
+          "...n..gykkyg....",
+          "...n..gggggg....",
+          "...n...gwwg.....",
+          "...n..pppppp....",
+          "...nggppppppg...",
+          "...n..pppppp....",
+          "...n..pppppp....",
+          "...n..gg..gg....",
+          "...n..GG..GG...."
+        ]
+      ]
+    },
+    "enemy_orc": {
+      "frames": [
+        [
+          "....GGGGGG......",
+          "...GGGGGGGG.....",
+          "...GrGGGGrG.....",
+          "...GGGGGGGG.....",
+          "...GwGGGGwG.....",
+          "....GGGGGG......",
+          "..GGNNNNNNGG..S.",
+          ".GG.NNNNNN.GGSS.",
+          ".G..NNNNNN..GnS.",
+          "....NNNNNN...n..",
+          "....GG..GG...n..",
+          "....GG..GG......",
+          "...NNN..NNN....."
+        ]
+      ]
+    },
+    "enemy_gargoyle": {
+      "anim": "float",
+      "frames": [
+        [
+          "................",
+          ".S............S.",
+          ".SS..SSSSSS..SS.",
+          ".SSS.SrSSrS.SSS.",
+          ".SSSSSSSSSSSSSS.",
+          "..SSSSSwwSSSSS..",
+          "...SS.SSSS.SS...",
+          "......SSSS......",
+          ".....SS..SS.....",
+          ".....S....S.....",
+          "....SS....SS...."
+        ]
+      ]
+    },
+    "enemy_necro": {
+      "frames": [
+        [
+          ".....PPPP.....l.",
+          "....PPPPPP...lel",
+          "....PxxxxP....n.",
+          "....PxlxlP....n.",
+          "....PxxxxP....n.",
+          ".....PPPP.....n.",
+          "...PPPPPPPP...n.",
+          "..PPpPPPPpPP.en.",
+          "..P.pPPPPp.P..n.",
+          "....pPPPPp....n.",
+          "...PPPPPPPP...n.",
+          "..PPPPPPPPPP...."
+        ]
+      ]
+    },
+    "enemy_dragon": {
+      "frames": [
+        [
+          "..........RR....",
+          ".........RrrR...",
+          "....R...RrrrrR..",
+          "...RR...RrrkrR..",
+          "..RrR...RrrrrRf.",
+          ".RrrR..RrrrrRff.",
+          ".RrrrRRrrrrR..f.",
+          ".RrrrrrrrrR.....",
+          "..RrryyyrrR.....",
+          "..RrryyyyrrR....",
+          "...RryyyyrrR....",
+          "...RrrrrrrR.....",
+          "....RR..RR......",
+          "....Rk..Rk......"
+        ]
+      ]
+    },
+    "enemy_goblin_chief": {
+      "frames": [
+        [
+          "....y.y.y.......",
+          "....yyyyy.......",
+          "...ggggggg......",
+          "..gGggggggg.....",
+          "..ggrkgrkgg.....",
+          "..ggggggggg.....",
+          "...gwwwwwg......",
+          "....ggggg.......",
+          "..RRRRRRRRR..s..",
+          ".g.RRyRRRR.gs...",
+          "...RRRRRRR.ss...",
+          "...gg...gg......",
+          "...gg...gg......",
+          "..GGG...GGG....."
+        ]
+      ]
+    },
+    "enemy_bone_general": {
+      "frames": [
+        [
+          "....SSSSS.......",
+          "...SSrrrSS......",
+          "...SeeeeeS......",
+          "...exxexxe......",
+          "...eeeeeee......",
+          "....exexe.......",
+          ".....eee.....s..",
+          "...SSSSSSS..s...",
+          "..e.SeSeS.ys....",
+          "....SSSSS..y....",
+          ".....e.e........",
+          "....e...e.......",
+          "...ee...ee......"
+        ]
+      ]
+    },
+    "enemy_wraith_queen": {
+      "anim": "float",
+      "frames": [
+        [
+          "....y.y.y.......",
+          "....yyyyy.......",
+          "...ccccccc......",
+          "..ccccccccc.....",
+          "..ccPcccPcc.....",
+          "..ccPcccPcc.....",
+          "..ccccccccc.....",
+          "..cccPPPccc.....",
+          "..ccccccccc.....",
+          ".ppccccccccp....",
+          ".p.ccccccc..p...",
+          "...cc.c.cc......",
+          "...c..c..c......"
+        ]
+      ]
+    },
+    "enemy_ogre_chief": {
+      "frames": [
+        [
+          "..e..........e..",
+          "..ee.nnnnnn.ee..",
+          "...enmnnnnmne...",
+          "....nnnnnnnn....",
+          "....nrnnnnrn....",
+          "....nnnnnnnn....",
+          "....nwnwwnwn....",
+          "..NNnnnnnnnnNN..",
+          ".nn.RRRRRRRR.nnN",
+          ".n..RRRRRRRR..NN",
+          "....RRRRRRRR..N.",
+          "....nn....nn....",
+          "...NNN....NNN..."
+        ]
+      ]
+    },
+    "enemy_snow_wolf": {
+      "frames": [
+        [
+          "................",
+          "............c...",
+          "...........ccc..",
+          "..........cwwc..",
+          "..c......cccwkc.",
+          "..cc....cccccccx",
+          "...cccccccccccc.",
+          "...cwwwwwwwwcc..",
+          "...cccccccccc...",
+          "...cc.cc..cc.cc.",
+          "...cc.cc..cc.cc.",
+          "...k..k....k..k."
+        ]
+      ]
+    },
+    "enemy_frost_guard": {
+      "frames": [
+        [
+          "................",
+          ".....SSSSS......",
+          "....SsssssS.....",
+          "....SsxsxsS.....",
+          "....SsssssS.....",
+          ".....SSSSS......",
+          "..ccccccccccc...",
+          ".cwwwwwwwwwwwc..",
+          ".cwbbbbbbbbbwc..",
+          ".cwbbbwwbbbbwc..",
+          ".cwbbwwwwbbbwc..",
+          ".cwbbbwwbbbbwc..",
+          ".cwbbbbbbbbbwc..",
+          "..cwwwwwwwwwc...",
+          "...ccc....ccc...",
+          "..SSSS....SSSS.."
+        ]
+      ]
+    },
+    "enemy_slime": {
+      "frames": [
+        [
+          "................",
+          "................",
+          "................",
+          ".......gg.......",
+          "....gggggggg....",
+          "...gglgggggGg...",
+          "..gglggggggggG..",
+          "..gggkggggkggG..",
+          "..ggggggggggGG..",
+          "..gggggkkgggGG..",
+          "..GggggggggggG..",
+          "...GGGGGGGGGG..."
+        ]
+      ]
+    },
+    "enemy_slimeling": {
+      "frames": [
+        [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          ".......gggg.....",
+          "......gglggG....",
+          ".....gggggggG...",
+          ".....gkggkggG...",
+          ".....ggggggGG...",
+          "......GGGGGG...."
+        ]
+      ]
+    },
+    "enemy_snow_queen": {
+      "anim": "float",
+      "frames": [
+        [
+          ".....c.cc.c.....",
+          "....cwcwwcwc....",
+          ".....cccccc.....",
+          "....wwooooww....",
+          "...wwokookwww...",
+          "...wwooooowww...",
+          "....wwwwwww.....",
+          "...ccwwwwwcc....",
+          "..cwwwcwwcwwc...",
+          "..cwwwwwwwwwc...",
+          ".ccwwwwwwwwwcc..",
+          ".cwwwwwwwwwwwc..",
+          ".cwwwbwwwbwwwc..",
+          "ccwwwwwwwwwwwcc.",
+          "cwwwwwwwwwwwwwc.",
+          "cccccccccccccccc"
+        ]
+      ]
+    },
+    "curse": {
+      "anim": "float",
+      "frames": [
+        [
+          "................",
+          "......PPPP......",
+          "....PPppppPP....",
+          "...PppppppppP...",
+          "...ppxxppxxpp...",
+          "...ppxxppxxpp...",
+          "...pppppppppp...",
+          "....pppxxppp....",
+          ".....pppppp.....",
+          ".....p.p.p......"
+        ]
+      ]
+    },
+    "fort": {
+      "frames": [
+        [
+          "....r...........",
+          "....rr......r...",
+          "....r.......rr..",
+          "...TtT......r...",
+          "...TtT.....TtT..",
+          "..TtTtT....TtT..",
+          "..TtttT.T.TtttT.",
+          "..TtttTTtTTtttT.",
+          "..TtttttttttttT.",
+          "..TtxtttttttxtT.",
+          "..TttttxxxtttTT.",
+          "..TttttxxxttttT.",
+          "..TttttxxxttttT.",
+          "TTTTTTTTTTTTTTTT"
+        ]
+      ]
+    },
+    "village": {
+      "frames": [
+        [
+          "................",
+          "..........aa....",
+          "....aa...aaaa...",
+          "...aaaa.aaaaaa..",
+          "..aaaaaaaaaaaaa.",
+          ".aaaaaa..wwwwww.",
+          "..wwwww..wnnxww.",
+          "..wnxww..wnnxww.",
+          "..wnxww..wnnwww.",
+          "..wwwww..wwwwww.",
+          "zzzzzzzzzzzzzzzz",
+          "zgzzgzzzgzzzgzzg"
+        ]
+      ]
+    },
+    "stamp_smile": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyyxxyyxxyyyk.",
+          "kyyyyxxyyxxyyyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyxyyyyyyxyyyk",
+          ".kyyxxxxxxxxyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_laugh": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyxyyyyyyxyyk.",
+          "kyyxyxyyyyxyxyyk",
+          "kyycyyyyyyyycyyk",
+          "kyyxxxxxxxxxxyyk",
+          "kyyxwwwwwwwwxyyk",
+          ".kyyyxxxxxxyyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_wink": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyxxyyyyyyyyk.",
+          "kyyyxxyyyyxxxyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyxyyyyyyxyyyk",
+          ".kyyxxxxxxxxyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_smug": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "kyyxxxyyyyxxxyyk",
+          "kyyxxwyyyyxxwyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyyyyyyyyyxyyk",
+          ".kyyyxxxxxxxxyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_angry": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkrrrrrrkk...",
+          "..krrrrrrrrrrk..",
+          ".krrrrrrrrrrrrk.",
+          ".krxxrrrrrrxxrk.",
+          "krrrrxxrrrrxxrrk",
+          "krrrxxrrrrrrxxrk",
+          "krrrrrrrrrrrrrrk",
+          "krrrrrxxxxrrrrrk",
+          ".krrxxrrrrxxrrk.",
+          ".krrrrrrrrrrrrk.",
+          "..krrrrrrrrrrk..",
+          "...kkrrrrrrkk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_shock": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyxxyyyyxxyyk.",
+          "kyyyxxyyyyxxyyyk",
+          "kyyyxxyyyyxxyyyk",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyyyyxxyyyyyyk",
+          ".kyyyyxxxxyyyyk.",
+          ".kyyyyyxxyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_cry": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyyxxyyxxyyyk.",
+          "kyyyyxxyyxxyyyyk",
+          "kyyycyyyyyycyyyk",
+          "kyyycyyyyyycyyyk",
+          "kyyyyyxxxxyyyyyk",
+          ".kyyxxyyyyxxyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_think": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".....kkkkkk.....",
+          "...kkyyyyyykk...",
+          "..kyyyyyyyyyyk..",
+          ".kyyyyyyyyyyyyk.",
+          ".kyyyyyyyyxxxyk.",
+          "kyyyyyyyyyyyyyyk",
+          "kyyyxxyyyyxxyyyk",
+          "kyyyxxyyyyxxyyyk",
+          "kyyyyyyyyyyyyyyk",
+          ".kyyyyyxxxxyyyk.",
+          ".kyyyyyyyyyyyyk.",
+          "..kyyyyyyyyyyk..",
+          "...kkyyyyyykk...",
+          ".....kkkkkk.....",
+          "................"
+        ]
+      ]
+    },
+    "stamp_heart": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          "..kkkk....kkkk..",
+          ".krrrrk..krrrrk.",
+          "krrwwrrkkrrrrrrk",
+          "krrwrrrrrrrrrrrk",
+          "krrrrrrrrrrrrrRk",
+          "krrrrrrrrrrrrRRk",
+          ".krrrrrrrrrrRRk.",
+          "..krrrrrrrrRRk..",
+          "...krrrrrrRRk...",
+          "....krrrrRRk....",
+          ".....krrRRk.....",
+          "......krRk......",
+          ".......kk.......",
+          "................",
+          "................"
+        ]
+      ]
+    },
+    "stamp_star": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".......kk.......",
+          "......kyyk......",
+          "......kyyk......",
+          ".kkkkkkyykkkkk..",
+          "kyyyyyyyyyyyyyk.",
+          ".kyyyyyyyyyyyk..",
+          "..kyyyyyyyyyk...",
+          "...kyyyyyyyk....",
+          "...kyyyyyyyk....",
+          "..kyyyykkyyyk...",
+          "..kyyyk..kyyyk..",
+          ".kyyk......kyyk.",
+          ".kkk........kkk.",
+          "................",
+          "................"
+        ]
+      ]
+    },
+    "stamp_fire": {
+      "anim": "none",
+      "frames": [
+        [
+          "................",
+          ".......f........",
+          "......ff........",
+          ".....fff...f....",
+          ".....ffff..ff...",
+          "....fffff.fff...",
+          "....ffffffffff..",
+          "...ffffffffffff.",
+          "...ffyfffffyfff.",
+          "..ffyyyffffyyff.",
+          "..ffyyyyfyyyyff.",
+          "..ffyyyyyyyyyff.",
+          "...ffyyyyyyyff..",
+          "....fffyyyfff...",
+          ".....ffffffff...",
+          "................"
+        ]
+      ]
+    }
+  }
+}

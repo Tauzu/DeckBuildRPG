@@ -14,6 +14,7 @@
     "sim": "npm run sim -w @deckbuild/sim --",
     "dev:server": "npm run dev -w @deckbuild/server",
     "start": "npm run build && npm run start -w @deckbuild/server",
-    "dev:lan": "npm run dev:lan -w @deckbuild/client"
+    "dev:lan": "npm run dev:lan -w @deckbuild/client",
+    "editor": "npm run dev -w @deckbuild/sprite-editor"
   }
 }

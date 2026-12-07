@@ -10,6 +10,7 @@ COPY packages/core/package.json packages/core/
 COPY packages/client/package.json packages/client/
 COPY packages/server/package.json packages/server/
 COPY packages/sim/package.json packages/sim/
+COPY packages/sprite-editor/package.json packages/sprite-editor/
 RUN npm ci
 COPY tsconfig.base.json ./
 COPY data data
@@ -26,6 +27,7 @@ COPY packages/core/package.json packages/core/
 COPY packages/client/package.json packages/client/
 COPY packages/server/package.json packages/server/
 COPY packages/sim/package.json packages/sim/
+COPY packages/sprite-editor/package.json packages/sprite-editor/
 RUN npm ci --omit=dev && npm cache clean --force
 COPY data data
 COPY packages/core/src packages/core/src

@@ -47,6 +47,7 @@ npm test            # テスト
 npm run typecheck   # 型チェック
 npm run build       # 画面を組み立てる（packages/client/dist）
 npm run sim -- --players 1 --games 200   # 自動プレイ（バランス調整用）
+npm run editor      # ドット絵エディタ（http://localhost:5174。Chrome で開き、data/sprites.json を直接直す）
 ```
 
 ## 公開用のイメージ（Docker）
@@ -93,7 +94,8 @@ docker run -p 3000:3000 deckbuild-rpg   # http://localhost:3000
 | `packages/client` | 画面（React + Vite） |
 | `packages/server` | 協力プレイのサーバー（Socket.IO） |
 | `packages/sim` | 自動プレイ（バランス調整） |
-| `data/` | カード・ステージのデータ（JSON） |
+| `packages/sprite-editor` | ドット絵エディタ（ゲームとは別に動かす） |
+| `data/` | カード・ステージ・絵（`sprites.json`）のデータ（JSON） |
 | `docs/` | ドキュメント |
 
 ## ドキュメント
@@ -104,6 +106,7 @@ docker run -p 3000:3000 deckbuild-rpg   # http://localhost:3000
 | [docs/計画書.md](docs/計画書.md) | 開発の進め方、スケジュール、リスク |
 | [docs/仕様書.md](docs/仕様書.md) | 実装の基準となる細かいルール |
 | [docs/設計書.md](docs/設計書.md) | プログラムの作り |
+| [docs/ドット絵エディタ仕様書.md](docs/ドット絵エディタ仕様書.md) | ドット絵エディタの仕様 |
 | [docs/バランス調整.md](docs/バランス調整.md) | 自動プレイによる調整の記録 |
 | [docs/進捗.md](docs/進捗.md) | 作業記録と現在の状況 |
 | [docs/デッキビルドRPG構想.txt](docs/デッキビルドRPG構想.txt) | 最初の構想メモ |
