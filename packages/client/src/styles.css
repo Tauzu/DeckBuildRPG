@@ -97,6 +97,14 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 button.primary {
   background: var(--accent);
   border-color: #fff4c0;
@@ -821,6 +829,19 @@ h3 {
 .result-sub {
   color: var(--ink-soft);
   font-size: 13px;
+}
+
+.result-feedback {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.result-feedback a {
+  color: var(--ink-soft);
+}
+
+.result-feedback a:hover {
+  color: var(--accent);
 }
 
 .result-table {
