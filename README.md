@@ -3,6 +3,7 @@
 **エルムの村のはらぺこ英雄たち**
 
 ▶ 遊ぶ：https://foodie-quest.onrender.com （無料枠のため、しばらく使われていないと開くまで1分ほどかかります）
+▶ itch.io：https://tauzu.itch.io/foodie-quest ／ PLiCy：https://plicy.net/GamePlay/245137 （1人プレイは待たずに遊べます）
 
 1～4人で遊べる、デッキビルド × RPG の協力型ブラウザゲーム。
 魔竜の軍勢が集落に届く前に、英雄たちを育ててボスを討つ。
