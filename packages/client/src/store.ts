@@ -84,7 +84,7 @@ interface Store {
   sendStamp(id: string): void;
   setHideStamps(hide: boolean): void;
   /** 大きく表示しているカード（長押し・右クリック） */
-  detail: { defId: string; hp?: number | undefined; damage?: number | undefined; tip?: string | null | undefined } | null;
+  detail: { defId: string; hp?: number | undefined; damage?: number | undefined; tip?: string | null | undefined; frozen?: boolean | undefined } | null;
 
   /** ひとりで遊ぶ。ステージを省略すると最後のステージ */
   startSolo(stageId?: string, seed?: number, danger?: number): void;

@@ -58,7 +58,7 @@ export function Card({ defId, onClick, disabledReason, highlight, hp, damage, fr
 
   const tip = onClick && disabledReason ? disabledReason : hint;
   const showDetail = useStore((s) => s.showDetail);
-  const openDetail = () => showDetail({ defId, hp, damage, tip });
+  const openDetail = () => showDetail({ defId, hp, damage, tip, frozen: !!frozen });
   const press = useLongPress(openDetail);
   return (
     <div className="card-wrap" data-uid={uid} onContextMenu={(e) => e.preventDefault()}>
