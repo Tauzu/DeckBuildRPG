@@ -5,6 +5,7 @@ import { cardName, rankTitle, resultReason, stageName } from "../text.js";
 import { ReviewPanel } from "./ReviewPanel.js";
 import { achievementName, achievementText } from "../achievements.js";
 import { t } from "../i18n.js";
+import { FEEDBACK_URL } from "../links.js";
 
 export function ResultOverlay() {
   const update = useStore((s) => s.update)!;
@@ -134,6 +135,13 @@ export function ResultOverlay() {
             {t("result.review")}
           </button>
         </div>
+        {FEEDBACK_URL && (
+          <p className="result-feedback">
+            <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer">
+              {t("title.feedback")}
+            </a>
+          </p>
+        )}
         {remote ? (
           <div className="dialog-buttons">
             <button type="button" className="ghost" onClick={leaveRoom}>
