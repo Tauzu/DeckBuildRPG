@@ -72,7 +72,13 @@ export function cardTags(origin: string, path: string, code: string | null, lang
 /** index.html にリンクカードの指定を差し込む（招待ならタイトルも招待に変える） */
 export function withCard(html: string, origin: string, path: string, code: string | null, lang: CardLang = "ja"): string {
   const tags = cardTags(origin, path, code, lang);
-  let out = html.includes(MARKER) ? html.replace(MARKER, () => tags) : html.replace("</head>", () => `${tags}\n  </head>`);
+  // 静的版（itch.io・PLiCy）向けの既定タグが <!--ogp-->〜<!--/ogp--> に入っている。サーバー版では丸ごと差し替えて重複させない
+  const block = /<!--ogp-->[\s\S]*?<!--\/ogp-->/;
+  let out = block.test(html)
+    ? html.replace(block, () => tags)
+    : html.includes(MARKER)
+      ? html.replace(MARKER, () => tags)
+      : html.replace("</head>", () => `${tags}\n  </head>`);
   if (code) out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(TEXT[lang].inviteDocTitle(code))}</title>`);
   else if (lang !== "ja") out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(TEXT[lang].title)}</title>`);
   if (lang !== "ja") out = out.replace(`<html lang="ja">`, `<html lang="${lang}">`);
