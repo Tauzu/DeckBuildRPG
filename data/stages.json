@@ -12,7 +12,7 @@
     "earlyFull": ["enemy_goblin", "enemy_wolf"],
     "earlyHalf": [],
     "playerCounts": {
-      "1": { "villageHp": 15, "bossHp": 12, "enemies": { "enemy_goblin": 4, "enemy_wolf": 3 }, "rankTurns": { "S": 12, "A": 14 } }
+      "1": { "villageHp": 15, "bossHp": 10, "enemies": { "enemy_goblin": 3, "enemy_wolf": 2 }, "rankTurns": { "S": 9, "A": 11 } }
     }
   },
   {
@@ -26,7 +26,7 @@
     "earlyFull": ["enemy_goblin", "enemy_wolf"],
     "earlyHalf": ["enemy_skeleton"],
     "playerCounts": {
-      "1": { "villageHp": 15, "bossHp": 18, "enemies": { "enemy_goblin": 4, "enemy_wolf": 3, "enemy_skeleton": 4 }, "rankTurns": { "S": 20, "A": 23 } },
+      "1": { "villageHp": 15, "bossHp": 16, "enemies": { "enemy_goblin": 4, "enemy_wolf": 3, "enemy_skeleton": 4 }, "rankTurns": { "S": 20, "A": 23 } },
       "2": { "villageHp": 15, "bossHp": 19, "enemies": { "enemy_goblin": 5, "enemy_wolf": 4, "enemy_skeleton": 5 }, "rankTurns": { "S": 14, "A": 16 } },
       "3": { "villageHp": 20, "bossHp": 36, "enemies": { "enemy_goblin": 6, "enemy_wolf": 5, "enemy_skeleton": 7 }, "rankTurns": { "S": 15, "A": 17 } },
       "4": { "villageHp": 20, "bossHp": 49, "enemies": { "enemy_goblin": 7, "enemy_wolf": 6, "enemy_skeleton": 8 }, "rankTurns": { "S": 15, "A": 17 } }
