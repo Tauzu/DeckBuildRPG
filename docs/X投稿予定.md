@@ -289,7 +289,8 @@ https://tauzu.itch.io/foodie-quest
 
 村ではお金として使え、強い英雄や武器を買える。使えばなくなるので、デッキも膨らまない。
 
-https://foodie-quest.onrender.com
+PLiCyでも遊べるようになりました（1人プレイは待たずに開始）：
+https://plicy.net/GamePlay/245137
 #ScreenshotSaturday #デッキ構築 #indiegame
 ```
 
@@ -313,8 +314,8 @@ https://tauzu.itch.io/foodie-quest
 ```
 FOODIE QUEST を公開して1か月。遊んでくれたみなさん、ありがとうございます🍞
 
-これまでに[N]人が遊んでくれました。感想はすべて読んでいます。来年も更新していきます。
+これまでに[N]人が遊んでくれました。PLiCyでも公開中です。感想はすべて読んでいます。来年も更新していきます。
 
 #indiegame
-https://foodie-quest.onrender.com
+https://plicy.net/GamePlay/245137
 ```
