@@ -95,6 +95,15 @@ export function isUnlocked(stages: StageDef[], p: Progress, stageId: string): bo
   return p.cleared.includes(stages[i - 1]!.id);
 }
 
+/** ルームで遊べるか：最初の通常ステージ（ステージ1）は協力の入口として常に解放する。
+ *  ホストがチュートリアル未クリアでも、友達とすぐ始められるようにするため。
+ *  それ以外は通常の解放順どおり。 */
+export function isUnlockedInRoom(stages: StageDef[], p: Progress, stageId: string): boolean {
+  const first = stages.find((s) => !s.tutorial);
+  if (first && first.id === stageId) return true;
+  return isUnlocked(stages, p, stageId);
+}
+
 /** そのステージで選べる最高の危険度（クリアした最高の危険度 +1。まだクリアしていなければ 0） */
 export function maxDangerFor(stage: StageDef, p: Progress, maxDanger: number): number {
   if (stage.tutorial) return 0;
