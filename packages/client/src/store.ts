@@ -168,6 +168,22 @@ function saveHideStamps(hide: boolean): void {
   }
 }
 
+const HIDE_HINTS_KEY = "deckbuild.hideHints.v1";
+function loadHideHints(): boolean {
+  try {
+    return localStorage.getItem(HIDE_HINTS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function saveHideHints(hide: boolean): void {
+  try {
+    localStorage.setItem(HIDE_HINTS_KEY, hide ? "1" : "0");
+  } catch {
+    // 保存できない環境では、次回は表示に戻るだけ
+  }
+}
+
 const NAME_KEY = "deckbuild.name.v1";
 function loadName(): string {
   try {
@@ -276,7 +292,6 @@ export const useStore = create<Store>()((set, get) => {
       review: addToReview(emptyReview(), first),
       turnDeadline: first.timeLeftMs != null ? Date.now() + first.timeLeftMs : null,
       unlockedNow: [],
-      hideHints: false,
       seenHints: [],
       fx: [],
     });
@@ -374,7 +389,7 @@ export const useStore = create<Store>()((set, get) => {
     review: emptyReview(),
     turnDeadline: null,
     unlockedNow: [],
-    hideHints: false,
+    hideHints: loadHideHints(),
     lang: getLang(),
     seenHints: [],
     room: null,
@@ -428,6 +443,7 @@ export const useStore = create<Store>()((set, get) => {
     },
 
     setHideHints(hide) {
+      saveHideHints(hide);
       set({ hideHints: hide });
     },
 
