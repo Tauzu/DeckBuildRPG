@@ -1,7 +1,7 @@
 // ルーム待機（仕様書 9.2、10.1）。ルームを作る・参加する・開始する
 import { useEffect, useRef, useState } from "react";
 import { inviteUrl } from "../invite.js";
-import { isUnlocked, maxDangerFor } from "../progress.js";
+import { isUnlockedInRoom, maxDangerFor } from "../progress.js";
 import { reg, useStore } from "../store.js";
 import { DangerPicker, dangerTexts } from "./DangerPicker.js";
 import { cardName, stageName } from "../text.js";
@@ -37,7 +37,7 @@ function EnterRoom() {
 
   // 最初に選んでおくステージ：解放済みのうち、2人以上で遊べる一番先のステージ
   const firstStage =
-    [...reg.stages].reverse().find((st) => isUnlocked(reg.stages, progress, st.id) && st.playerCounts["2"]) ?? reg.stages[0]!;
+    [...reg.stages].reverse().find((st) => isUnlockedInRoom(reg.stages, progress, st.id) && st.playerCounts["2"]) ?? reg.stages[0]!;
 
   const run = async (p: () => Promise<string | null>) => {
     setBusy(true);
@@ -204,7 +204,7 @@ function RoomView() {
         <>
           <ol className="stage-list">
             {reg.stages.map((st, i) => {
-              const open = isUnlocked(reg.stages, progress, st.id);
+              const open = isUnlockedInRoom(reg.stages, progress, st.id);
               const label = st.tutorial ? t("stage.tutorialLabel") : t("stage.label", { n: i });
               return (
                 <li key={st.id}>
