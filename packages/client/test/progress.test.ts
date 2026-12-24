@@ -7,6 +7,8 @@ import {
   emptyProgress,
   exportCode,
   importCode,
+  isUnlocked,
+  isUnlockedInRoom,
   markCleared,
   maxDangerFor,
   mergeProgress,
@@ -47,6 +49,13 @@ describe("進み具合", () => {
     r = markCleared(r.progress, "stage1", 0);
     expect(r).toMatchObject({ newStage: false, newDanger: false });
     expect(r.progress.bestDanger.stage1).toBe(1);
+  });
+
+  it("ルームではステージ1がチュートリアル未クリアでも解放される", () => {
+    const p = emptyProgress();
+    expect(isUnlocked(reg.stages, p, "stage1")).toBe(false);
+    expect(isUnlockedInRoom(reg.stages, p, "stage1")).toBe(true);
+    expect(isUnlockedInRoom(reg.stages, p, "stage2")).toBe(false);
   });
 
   it("危険度は最高まで。チュートリアルには危険度がない", () => {
