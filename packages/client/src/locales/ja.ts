@@ -314,6 +314,9 @@ export const ja = {
   "result.again": "もう一度",
   "result.tryDanger": "危険度+{n}に挑む",
   "result.nextStage": "次のステージへ",
+  "result.share": "結果をコピーして共有",
+  "result.shareCopied": "コピーしました",
+  "result.shareText": "🍞⚔️ FOODIE QUEST「{stage}」{danger} {outcome}！評価{rank}・1人あたり{turns}手番（{players}人）\n英雄は食べないと戦えない協力型デッキビルドRPG、ブラウザで無料：{url}",
 
   // ロビー（LobbyScreen）
   "lobby.title": "みんなで遊ぶ",
