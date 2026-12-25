@@ -15,6 +15,7 @@
     "dev:server": "npm run dev -w @deckbuild/server",
     "start": "npm run build && npm run start -w @deckbuild/server",
     "dev:lan": "npm run dev:lan -w @deckbuild/client",
-    "editor": "npm run dev -w @deckbuild/sprite-editor"
+    "editor": "npm run dev -w @deckbuild/sprite-editor",
+    "build:solo": "npm run build:solo -w @deckbuild/client"
   }
 }
