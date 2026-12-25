@@ -14,6 +14,7 @@ export const en: Messages = {
   "title.lead1": "No hero fights on an empty stomach.",
   "title.lead2": "Feed your heroes, rally them, ",
   "title.lead3": "and save the village from the Dread Dragon's army!",
+  "title.meta": "Solo or co-op for up to 4 players. Tutorial ~5 min · one stage ~20–40 min (longer with more players)",
   "title.continue": "Continue",
   "title.stages": "Select Stage",
   "title.tutorial": "Start Tutorial",
