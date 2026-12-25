@@ -311,6 +311,9 @@ export const en: Messages = {
   "result.again": "Play Again",
   "result.tryDanger": "Try Danger +{n}",
   "result.nextStage": "Next Stage",
+  "result.share": "Copy result to share",
+  "result.shareCopied": "Copied!",
+  "result.shareText": "🍞⚔️ FOODIE QUEST \u2014 {stage}{danger}: {outcome}! Rank {rank}, {turns} turns per player ({players}P)\nA co-op deckbuilder where your heroes need food to fight. Free in your browser: {url}",
 
   // ロビー（LobbyScreen）
   "lobby.title": "Play Together",
