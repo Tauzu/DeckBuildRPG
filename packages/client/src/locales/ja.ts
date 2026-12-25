@@ -12,6 +12,7 @@ export const ja = {
   "title.lead1": "腹がへっては戦はできぬ。",
   "title.lead2": "食料で英雄を呼び集め、",
   "title.lead3": "魔竜の軍勢から村を守れ！",
+  "title.meta": "1人でも、みんな（最大4人）でも。チュートリアル約5分、1ステージ約20〜40分（人数が多いと長め）",
   "title.continue": "続きから遊ぶ",
   "title.stages": "ステージを選ぶ",
   "title.tutorial": "チュートリアルを始める",
