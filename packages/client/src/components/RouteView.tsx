@@ -12,6 +12,7 @@ export function RouteView() {
   const send = useStore((s) => s.send);
   const { view, legal } = update;
   const choosing = view.step.kind === "chooseAction" && legal.waitingForMe;
+  const tutorial = reg.stage(view.config.stageId).tutorial;
   const target = view.turn?.action === "battle" ? view.turn.targetUid : null;
   // 凍結・後退の対象を、進軍ルートの敵から選ぶ
   const picking = legal.waitingForMe && legal.selection?.kind === "target" ? legal.selection : null;
@@ -55,7 +56,7 @@ export function RouteView() {
                     damage={view.enemyDamage[c.uid]}
                     frozen={frozen}
                     guarded={guarded.has(c.uid)}
-                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : undefined}
+                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : tutorial && choosing && !reasonText(opt) ? "guide" : undefined}
                     onClick={
                       picking
                         ? picking.uids.includes(c.uid)
