@@ -46,6 +46,7 @@ export function TitleScreen() {
           <span className="nowrap">{t("title.lead2")}</span>
           <span className="nowrap">{t("title.lead3")}</span>
         </p>
+        <p className="title-meta">{t("title.meta")}</p>
         <div className="title-buttons">
           {hasGame && (
             <button type="button" className="primary" onClick={() => go("game")}>
