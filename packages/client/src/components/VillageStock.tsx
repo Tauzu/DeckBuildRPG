@@ -8,6 +8,7 @@ export function VillageStock() {
   const send = useStore((s) => s.send);
   const { view, legal } = update;
   const visiting = view.step.kind === "village" && legal.waitingForMe && !legal.selection;
+  const tutorial = reg.stage(view.config.stageId).tutorial;
   const choosing = view.step.kind === "chooseAction" && legal.waitingForMe && !legal.selection;
   const entries = Object.entries(view.village.stacks);
   const heroes = entries.filter(([id]) => id.startsWith("hero:"));
@@ -39,6 +40,7 @@ export function VillageStock() {
               : null
         }
         disabledReason={visiting ? reasonText(opt) : null}
+        highlight={tutorial && visiting && !reasonText(opt) ? "guide" : undefined}
       />
     );
   };
