@@ -61,7 +61,7 @@ Recruit heroes, feed them, and build your deck before the monsters reach the gat
 HOW IT PLAYS
 • Each turn, either VISIT THE VILLAGE (buy cards, use village effects, level up heroes) or FIGHT an enemy on the march route.
 • One hero fights for free. Every extra hero needs FOOD. Bread, jerky and feasts decide how big your party can be.
-• Defeated monsters become loot in your deck: spend them as gold, then they're gone.
+• Damage you deal to the boss stays, so you can wear it down over several turns — but if enemies reach the gate first, the village falls.
 • Enemies advance every turn. Grow strong enough to slay the boss hidden at the bottom of the enemy deck before the village falls.
 
 FEATURES
@@ -125,7 +125,7 @@ If you enjoy it, you can support development here: https://ko-fi.com/tauzu
 ```
 Hi! I made a small deckbuilding RPG that runs in the browser.
 
-Monsters march toward your village every turn. You either visit the village to buy cards and level up heroes, or fight an enemy on the route. The twist: only one hero fights for free, and every extra hero needs food. Defeated monsters become loot in your deck that you can spend as gold.
+Monsters march toward your village every turn. You either visit the village to buy cards and level up heroes, or fight an enemy on the route. The twist: only one hero fights for free, and every extra hero needs food. Damage to the boss carries over between turns, so you can wear it down bit by bit.
 
 You can play solo, or create a room and share the link to play co-op with up to 4 friends (no account needed).
 
@@ -166,7 +166,7 @@ Platform: Browser (desktop and mobile)
 Description:
 FOODIE QUEST is a small deckbuilding RPG you can play solo or in online co-op with up to 4 players.
 
-Monsters march toward your village every turn. On your turn you either visit the village to buy cards and level up your heroes, or fight an enemy on the march route. The twist: only one hero fights for free, and every extra hero needs food. Defeated monsters become loot in your deck that you can spend as gold. Damage you deal to the boss stays, so you can wear it down over several turns.
+Monsters march toward your village every turn. On your turn you either visit the village to buy cards and level up your heroes, or fight an enemy on the march route. The twist: only one hero fights for free, and every extra hero needs food. Damage you deal to the boss stays, so you can wear it down over several turns.
 
 • Solo, or online co-op (share a room link, no account needed). Co-op runs on a free server, so the first room may take up to a minute to start.
 • 6 stages with different bosses, 5 Danger levels, achievements and a card collection
