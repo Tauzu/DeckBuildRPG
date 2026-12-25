@@ -6,6 +6,7 @@ import { ReviewPanel } from "./ReviewPanel.js";
 import { achievementName, achievementText } from "../achievements.js";
 import { t } from "../i18n.js";
 import { FEEDBACK_URL } from "../links.js";
+import { shareResultText } from "../shareResult.js";
 
 export function ResultOverlay() {
   const update = useStore((s) => s.update)!;
@@ -21,6 +22,7 @@ export function ResultOverlay() {
   const showToast = useStore((s) => s.showToast);
   const review = useStore((s) => s.review);
   const [reviewing, setReviewing] = useState(false);
+  const [shared, setShared] = useState(false);
   const remote = isRemote(conn);
   const result = update.view.result;
   if (!result) return null;
@@ -133,6 +135,28 @@ export function ResultOverlay() {
         <div className="dialog-buttons">
           <button type="button" onClick={() => setReviewing(true)}>
             {t("result.review")}
+          </button>
+          <button
+            type="button"
+            onClick={async () => {
+              const text = shareResultText({
+                win,
+                stageName: stageName(stage),
+                danger,
+                rank: result.rank,
+                turnsPerPlayer: Math.ceil(update.view.turnCount / Math.max(1, update.view.players.length)),
+                players: update.view.players.length,
+              });
+              try {
+                await navigator.clipboard.writeText(text);
+                setShared(true);
+                setTimeout(() => setShared(false), 2000);
+              } catch {
+                showToast(text);
+              }
+            }}
+          >
+            {shared ? t("result.shareCopied") : t("result.share")}
           </button>
         </div>
         {FEEDBACK_URL && (
