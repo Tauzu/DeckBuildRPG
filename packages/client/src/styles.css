@@ -3307,3 +3307,46 @@ textarea {
     visibility: visible;
   }
 }
+
+/* チュートリアルで次に押す場所の強調（無料ゲームnetのフィードバック対応 2026-12-26） */
+.tut-pulse {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  animation: tut-pulse 1.2s ease-in-out infinite;
+}
+.card-guide {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  animation: tut-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tut-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 213 79 / 0.0); }
+  50% { box-shadow: 0 0 0 6px rgb(255 213 79 / 0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tut-pulse, .card-guide { animation: none; }
+}
+
+/* 掲載サイズ（最大1180×680、907×680想定）で主要操作にスクロールが要らないよう詰める */
+@media (max-height: 720px) and (min-width: 701px) {
+  .game { padding: 4px 10px 10px; gap: 5px; }
+  .game-header { gap: 10px; }
+  .game-title { font-size: 15px; }
+  .route-square { min-height: 104px; }
+  .route-end-art { width: 40px; height: 40px; }
+  .tutorial-hint { padding: 5px 10px; }
+  .tutorial-hint p { line-height: 1.4; margin-top: 2px; }
+  .action-bar { padding: 6px 10px; }
+  .player-dock { padding-top: 3px; padding-bottom: 3px; }
+  .stock-row { margin-bottom: 3px; }
+  .card { height: 132px; width: 98px; }
+  .card-small { height: 104px; width: 86px; }
+  .route-square { min-height: 84px; }
+  .route-end { padding: 4px; }
+  .exp-total, .action-help { display: none; }
+  .action-bar button { min-height: 34px; padding: 4px 10px; }
+  .tutorial-hint-head { display: none; }
+  .log { max-height: 180px; }
+  .player-dock .zone h2 { font-size: 0.85rem; }
+  .stock h2 { margin: 2px 0; font-size: 0.95rem; }
+}
