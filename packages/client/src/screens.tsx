@@ -21,6 +21,7 @@ import { VillageStock } from "./components/VillageStock.js";
 import { isUnlocked, maxDangerFor, stageSelectUnlocked } from "./progress.js";
 import { isRemote, reg, useStore } from "./store.js";
 import { FEEDBACK_URL, GOATCOUNTER_URL, SUPPORT_URL } from "./links.js";
+import { SOLO_ONLY } from "./deploy.js";
 import { cardName, stageDescription, stageName } from "./text.js";
 import { LANGS, type Lang, RELEASED_LANGS, t } from "./i18n.js";
 import { tr } from "./rich.js";
@@ -67,9 +68,11 @@ export function TitleScreen() {
               </button>
             </>
           )}
-          <button type="button" className={inRoom && !hasGame ? "primary" : ""} onClick={() => go("lobby")}>
-            {inRoom ? t("title.backToRoom") : t("title.online")}
-          </button>
+          {!SOLO_ONLY && (
+            <button type="button" className={inRoom && !hasGame ? "primary" : ""} onClick={() => go("lobby")}>
+              {inRoom ? t("title.backToRoom") : t("title.online")}
+            </button>
+          )}
           <button type="button" onClick={() => go("records")}>
             {t("title.records")}
           </button>
