@@ -12,7 +12,7 @@ interface Props {
   onClick?: (() => void) | undefined;
   /** できない理由（あれば押せない表示にする） */
   disabledReason?: string | null | undefined;
-  highlight?: "target" | "selected" | "equip" | undefined;
+  highlight?: "target" | "selected" | "equip" | "guide" | undefined;
   /** 敵の生命力（ボスは人数で変わるため外から渡す） */
   hp?: number | undefined;
   /** 敵に残っているダメージ */
