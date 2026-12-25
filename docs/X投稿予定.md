@@ -17,7 +17,7 @@
 | 8 | 12/19（土） | 感想のお願い | `screenshot-1-title.png` |
 | 9 | 12/21（月） | カード図鑑 | `x/09-codex-*.png` |
 | 10 | 12/23（水） | 評価は速さで決まる | `x/10-victory-*.png`（12手番で S と目安の表示） |
-| 11 | 12/26（土） | 戦利品はお金にもなる | `x/11-village-*.png`（村の在庫） |
+| 11 | 12/26（土） | 結果を共有できるように | `x/11-village-*.png`（村の在庫） |
 | 12 | 12/28（月） | 1か月のお礼 | `cover.png` |
 
 - #10 は「評価を速さで決める」変更が公開版に入ってから（Render・itch.io とも 2026-12-05 に入った）
@@ -269,14 +269,14 @@ https://foodie-quest.onrender.com
 #ゲーム制作 #indiegame
 ```
 
-## 11. 12/26（土）戦利品はお金にもなる
+## 11. 12/26（土）結果を共有できるように
 
 英語：
 
 ```
-Tip: defeated monsters join your deck as loot. 💰
+New: you can now copy and share your results. 🍞
 
-Spend them as gold in the village to buy stronger heroes and weapons. Once spent, they're gone, so your deck stays lean.
+Stage, Danger level, rank and turns — paste it anywhere and challenge a friend to beat it. Co-op runs count too.
 
 https://tauzu.itch.io/foodie-quest
 #ScreenshotSaturday #deckbuilder #indiedev
@@ -285,9 +285,9 @@ https://tauzu.itch.io/foodie-quest
 日本語：
 
 ```
-小技：倒した魔物は戦利品としてデッキに入る💰
+更新：結果画面から「結果をコピーして共有」できるようになりました🍞
 
-村ではお金として使え、強い英雄や武器を買える。使えばなくなるので、デッキも膨らまない。
+ステージ・危険度・評価・手番数をそのまま貼れるので、友達と記録比べにどうぞ。協力プレイの結果も共有できます。
 
 PLiCyでも遊べるようになりました（1人プレイは待たずに開始）：
 https://plicy.net/GamePlay/245137
