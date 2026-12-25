@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",
     "dev:lan": "vite --host",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:solo": "vite build --mode solo --base ./ --outDir dist-solo --emptyOutDir"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
