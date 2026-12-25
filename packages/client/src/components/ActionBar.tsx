@@ -11,6 +11,8 @@ export function ActionBar() {
   const selectWeapon = useStore((s) => s.selectWeapon);
   const [missWarning, setMissWarning] = useState(false);
   const { view, legal, info } = update;
+  const tutorial = reg.stage(view.config.stageId).tutorial;
+  const tutClass = tutorial ? " tut-pulse" : "";
   const me = view.players.find((p) => p.id === view.viewerId)!;
   const step = view.step.kind;
   const myTurn = legal.waitingForMe && !legal.selection;
@@ -78,7 +80,7 @@ export function ActionBar() {
     const hasEnemy = view.route.some((sq) => sq.length > 0);
     message = hasEnemy ? t("action.chooseWithEnemy") : t("action.chooseNoEnemy");
     buttons = (
-      <button type="button" className="primary" onClick={() => send({ type: "chooseVillage" })}>
+      <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "chooseVillage" })}>
         {t("action.visit")}
       </button>
     );
@@ -93,7 +95,7 @@ export function ActionBar() {
     buttons = (
       <>
         {cancelButton}
-        <button type="button" className="primary" onClick={() => send({ type: "endVisit" })}>
+        <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "endVisit" })}>
           {t("action.endVisit")}
         </button>
       </>
@@ -139,7 +141,7 @@ export function ActionBar() {
         )}
         <button
           type="button"
-          className="primary danger"
+          className={`primary danger${tutorial && p && p.prevDamage + p.total >= p.hp ? " tut-pulse" : ""}`}
           disabled={!!reasonText(confirm)}
           onClick={() => (p && p.prevDamage + p.total < p.hp ? setMissWarning(true) : send({ type: "confirmAttack" }))}
         >
@@ -163,7 +165,7 @@ export function ActionBar() {
   } else if (step === "afterBattle") {
     message = t("action.afterBattle", { march: marchNote });
     buttons = (
-      <button type="button" className="primary" onClick={() => send({ type: "finishBattle" })}>
+      <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "finishBattle" })}>
         {t("action.endTurn")}
       </button>
     );
