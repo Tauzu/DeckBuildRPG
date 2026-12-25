@@ -212,6 +212,16 @@ h3 {
   color: var(--ink-soft);
 }
 
+/* 始める前に人数と所要時間の目安を見せる（思ったより長くて離脱するのを減らす） */
+.title-meta {
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 1px solid var(--edge-dim);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .title-buttons {
   display: grid;
   gap: 10px;
