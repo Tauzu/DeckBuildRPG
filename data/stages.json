@@ -5,7 +5,7 @@
     "name": "村はずれの森",
     "description": "チュートリアル。騎士と魔法使いだけで、ゴブリンの親分を倒そう",
     "tutorial": true,
-    "fixedSeed": 7,
+    "fixedSeed": 32,
     "heroIds": ["knight", "mage"],
     "items": ["food_bread", "food_jerky", "weapon_club", "weapon_sword"],
     "bossId": "enemy_goblin_chief",

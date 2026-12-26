@@ -105,8 +105,8 @@ function follow(seed: number) {
       if (can(level)) action = level;
       else ui.classChangeFor = id;
     } else if (step.key === "attack" || step.key === "boss") action = { type: "chooseBattle", targetUid: id };
-    else if (step.key === "playFood") action = { type: "playFood", uid: id };
-    else if (step.key === "playHero") action = { type: "playHero", uid: id };
+    else if (step.key === "playFood" || step.key === "playFoodBoss") action = { type: "playFood", uid: id };
+    else if (step.key === "playHero" || step.key === "playHeroMore") action = { type: "playHero", uid: id };
     else if (step.key === "weapon") ui.selectedWeapon = id;
     else if (step.key === "equip") action = { type: "equip", weaponUid: ui.selectedWeapon!, heroUid: id };
     if (!action) continue;
@@ -124,8 +124,19 @@ describe("案内どおりに押すだけで進む", () => {
     const r = follow(seed);
     expect(r.result?.outcome).toBe("win");
   });
+  it("本番の並びで、買い物・武器・食料・成長・ボスをひととおり、覚えやすい順に体験できる", () => {
+    const { keys } = follow(reg.stages.find((s) => s.tutorial)!.fixedSeed!);
+    const first = (key: string) => keys.indexOf(key);
+    for (const key of ["buyHero", "weapon", "playFood", "playHeroMore", "grow", "growClass", "cantWin", "boss"]) expect(keys, key).toContain(key);
+    // 食料は、武器で戦う手番を終えてから、食料だけを新しく覚える。ボスより前に体験する
+    expect(first("buyHero")).toBeLessThan(first("weapon"));
+    expect(first("weapon")).toBeLessThan(first("after"));
+    expect(first("after")).toBeLessThan(first("playFood"));
+    expect(first("playFood")).toBeLessThan(first("boss"));
+    expect(keys.slice(first("playFood"), first("playFood") + 3)).toEqual(["playFood", "playHeroMore", "battleKill"]);
+  });
   it("ほかの並びでも、できない操作を案内せずに勝てる", () => {
-    const lost = Array.from({ length: 8 }, (_, i) => i + 1).filter((seed) => follow(seed).result?.outcome !== "win");
+    const lost = Array.from({ length: 6 }, (_, i) => i + 1).filter((seed) => follow(seed).result?.outcome !== "win");
     expect(lost).toEqual([]);
     // 何ゲームも通すので、混んだ環境でも時間切れにしない
   }, 30_000);

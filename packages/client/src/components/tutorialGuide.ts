@@ -15,7 +15,9 @@ export type GuideKey =
   | "grow"
   | "growClass"
   | "playFood"
+  | "playFoodBoss"
   | "playHero"
+  | "playHeroMore"
   | "weapon"
   | "equip"
   | "battleKill"
@@ -225,12 +227,13 @@ function battleStep(u: GameUpdate, ui: GuideUi): GuideStep {
   }
   const hero = plan.heroes[0];
   if (hero) {
-    if (u.info.slots.left > 0) return { key: "playHero", target: `card:${hero}` };
+    const fed = viewer(u).field.some((c) => reg.get(c.defId).type === "food");
+    if (u.info.slots.left > 0) return { key: fed ? "playHeroMore" : "playHero", target: `card:${hero}` };
     const foods = (viewer(u).hand ?? [])
       .map((c) => ({ uid: c.uid, def: reg.get(c.defId) }))
       .flatMap((c) => (c.def.type === "food" ? [{ uid: c.uid, food: c.def.food }] : []))
       .sort((a, b) => b.food - a.food);
-    if (foods[0]) return { key: "playFood", target: `card:${foods[0].uid}` };
+    if (foods[0]) return { key: boss ? "playFoodBoss" : "playFood", target: `card:${foods[0].uid}` };
   }
   // 武器をもう選んでいるなら、それを持たせる英雄を先に案内する
   const pair = plan.equips.find(([, w]) => w === ui.selectedWeapon) ?? plan.equips[0];
