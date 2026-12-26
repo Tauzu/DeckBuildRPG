@@ -6,6 +6,7 @@ import { fortSprite, villageSprite } from "../art/sprites.js";
 import { StageBackdrop } from "../art/StageBackdrop.js";
 import { Card, frozenText, type FrozenState } from "./Card.js";
 import { t } from "../i18n.js";
+import { canDefeat } from "./tutorialGuide.js";
 
 export function RouteView() {
   const update = useStore((s) => s.update)!;
@@ -56,7 +57,8 @@ export function RouteView() {
                     damage={view.enemyDamage[c.uid]}
                     frozen={frozen}
                     guarded={guarded.has(c.uid)}
-                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : tutorial && choosing && !reasonText(opt) ? "guide" : undefined}
+                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : tutorial && choosing && !reasonText(opt) && (def.isBoss || canDefeat(update, c.uid)) ? "guide" : undefined}
+                    dimmed={tutorial && choosing && (reasonText(opt) !== null || (!def.isBoss && !canDefeat(update, c.uid)))}
                     onClick={
                       picking
                         ? picking.uids.includes(c.uid)
