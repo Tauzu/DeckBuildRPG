@@ -3,6 +3,7 @@ import type { GameUpdate } from "../connection.js";
 import { reg, useStore } from "../store.js";
 import { cardName, touchText } from "../text.js";
 import { t } from "../i18n.js";
+import { anyDefeatable, canDamageBoss, canDefeat } from "./tutorialGuide.js";
 
 /** 初めて出たときにダイアログでも見せる案内（操作の途中で出るものは除く） */
 const MODAL_KEYS = new Set(["start", "appear", "close", "boss", "villageBuy", "villageHero", "villageLevel", "battle", "battleBoss", "afterLevel"]);
@@ -79,14 +80,18 @@ function currentHint(u: GameUpdate): { key: string; text: string } {
 
   switch (view.step.kind) {
     case "chooseAction": {
+      if (enemies.length === 0) {
+        return h("start", t("tut.start"));
+      }
+      // 倒せる敵がいないときは、攻撃を勧めず集落へ案内する（ボスは削れるなら攻撃が正解）
+      if (!anyDefeatable(u) && !(boss && canDamageBoss(u))) {
+        return h("cantWin", t("tut.cantWin"));
+      }
       if (boss) {
         const hp = view.config.bossHp - (view.enemyDamage[boss.uid] ?? 0);
         const sq = view.route.findIndex((s) => s.some((c) => c.uid === boss.uid));
         const left = view.route.length - sq;
         return h("boss", t("tut.boss", { boss: cardName(reg.get(boss.defId)), hp, left }));
-      }
-      if (enemies.length === 0) {
-        return h("start", t("tut.start"));
       }
       const close = view.route.slice(3).some((sq) => sq.length > 0);
       return close
@@ -101,7 +106,10 @@ function currentHint(u: GameUpdate): { key: string; text: string } {
       if (heroInHand) {
         return h("villageHero", t("tut.villageHero"));
       }
-      return h("villageBuy", t("tut.villageBuy", { gold: u.info.gold }));
+      const canBuy = legal.options.some((o) => o.action.type === "buy" && !o.reason);
+      return canBuy
+        ? h("villageBuy", t("tut.villageBuy", { gold: u.info.gold }))
+        : h("villageDone", t("tut.villageDone"));
     }
     case "battle": {
       const p = u.info.preview;
@@ -112,6 +120,10 @@ function currentHint(u: GameUpdate): { key: string; text: string } {
       const target = enemies.find((c) => c.uid === targetUid);
       if (p && target && reg.enemy(target.defId).isBoss && p.total > 0) {
         return h("battleBoss", t("tut.battleBoss"));
+      }
+      // 手札を全部使っても倒せないなら、攻撃ではなく選び直しを案内する
+      if (target && !reg.enemy(target.defId).isBoss && !canDefeat(u, target.uid)) {
+        return h("battleCant", t("tut.battleCant"));
       }
       return h("battle", t("tut.battle"));
     }
