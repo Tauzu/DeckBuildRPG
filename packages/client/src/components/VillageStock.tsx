@@ -41,6 +41,7 @@ export function VillageStock() {
         }
         disabledReason={visiting ? reasonText(opt) : null}
         highlight={tutorial && visiting && !reasonText(opt) ? "guide" : undefined}
+        dimmed={tutorial && visiting && reasonText(opt) !== null}
       />
     );
   };
