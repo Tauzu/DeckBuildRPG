@@ -452,7 +452,7 @@ export const en: Messages = {
   "tut.appear": "An enemy has appeared. ① Click the glowing enemy to fight it, or visit the village to recruit more heroes first. Enemies advance one space at the end of each turn.",
   "tut.villageLevel": "You have EXP to spend! Use \"Level Up\" under the heroes in your hand, or \"Promote\" on a Village Youth, to grow stronger.",
   "tut.villageHero": "Heroes with a village effect use it when played in the village. You can play one hero without food.",
-  "tut.villageBuy": "You have {gold} Gold. ② Click a glowing card in the village stock below to buy it. Start with a Knight (physical) or a Mage (magic). ③ Press \"End Visit\" when you're done.",
+  "tut.villageBuy": "You have {gold} Gold (the total Gold value of your hand — defeated enemy cards count as Gold too). ② Click a glowing card in the village stock below to buy it. Start with a Knight (physical) or a Mage (magic). ③ Press \"End Visit\" when you're done.",
   "tut.battleKill": "Your expected damage reaches the enemy's HP. Press \"Attack!\" to defeat it!",
   "tut.battleBoss": "It's fine if you can't defeat the boss in one go. Damage carries over, so press \"Attack!\" to wear it down, and next turn you'll fight what's left of its HP.",
   "tut.battle": "① Click a hero in your hand to play it (the first hero needs no food). ② Play food to add more heroes. ③ Press \"Attack!\" when ready.",
