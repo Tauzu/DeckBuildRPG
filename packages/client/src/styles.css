@@ -3351,13 +3351,32 @@ textarea {
   .action-bar { padding: 6px 10px; }
   .player-dock { padding-top: 3px; padding-bottom: 3px; }
   .stock-row { margin-bottom: 3px; }
-  .card { height: 132px; width: 98px; }
-  .card-small { height: 104px; width: 86px; }
-  .route-square { min-height: 84px; }
+  /* カードは縮めすぎない。絵を小さくして、名前・生命力・攻撃力・耐性・金価値は必ず見えるようにする */
+  .card { height: 172px; width: 116px; padding: 4px 6px; gap: 1px; }
+  .card-small { height: 160px; width: 104px; }
+  .card-art, .card-small .card-art { flex: none; height: 30px; }
+  .card-art svg, .card-small .card-art svg { height: 28px; width: 28px; }
+  .card .stats { flex: none; gap: 0 6px; line-height: 1.3; }
+  /* 1マスに1体なら広く、2体なら半分ずつにして横に並べる */
+  .route .card-wrap { flex: 1 1 86px; min-width: 0; max-width: 124px; }
+  .route .card-small { width: 100%; }
+  /* 進軍ルートのカードは敵だけなので「敵」の見出しは省き、数字に場所をゆずる */
+  .route .card-head { display: none; }
   .route-end { padding: 4px; }
   .exp-total, .action-help { display: none; }
   .action-bar button { min-height: 34px; padding: 4px 10px; }
   .log { max-height: 180px; }
   .player-dock .zone h2 { font-size: 0.85rem; }
   .stock h2 { margin: 2px 0; font-size: 0.95rem; }
+}
+
+/* 低い画面でも幅があれば、場と手札は横に並べる（縦に積むと手札が画面の外へ出る） */
+@media (max-height: 720px) and (min-width: 901px) {
+  .player-dock { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .player-dock .zone + .zone { border-left: 2px solid var(--edge-dim); padding-left: 10px; }
+}
+
+/* スマートフォンの小さいカードは説明文を出さないので、下のぼかしは要らない（生命力などの数字が薄くなる） */
+@media (max-width: 700px) {
+  .card-small .card-body { -webkit-mask-image: none; mask-image: none; }
 }
