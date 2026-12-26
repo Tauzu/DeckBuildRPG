@@ -76,16 +76,25 @@ export function canDefeat(u: GameUpdate, enemyUid: string): boolean {
   return dmg + frozenBonus >= hp;
 }
 
-/** 選べる敵のうち、倒せるものが1体でもいるか */
-export function anyDefeatable(u: GameUpdate): boolean {
-  return u.view.route.flat().some((c) => {
-    const opt = u.legal.options.find((o) => o.action.type === "chooseBattle" && o.action.targetUid === c.uid);
-    return !!opt && !opt.reason && canDefeat(u, c.uid);
-  });
+/**
+ * 案内で攻撃を勧める敵か（選べて、倒せる。ボスはダメージが残るので、少しでも削れればよい）。
+ * 案内の文・敵の明るさ・集落ボタンの明るさは、食い違わないようにすべてこれで決める
+ */
+export function isAttackTarget(u: GameUpdate, enemyUid: string): boolean {
+  const opt = u.legal.options.find((o) => o.action.type === "chooseBattle" && o.action.targetUid === enemyUid);
+  if (!opt || opt.reason) return false;
+  const card = u.view.route.flat().find((c) => c.uid === enemyUid);
+  if (!card) return false;
+  const def = reg.enemy(card.defId);
+  return def.isBoss ? maxDamageVs(u, def) > 0 : canDefeat(u, enemyUid);
 }
 
-/** ボスに少しでもダメージを与えられるか */
-export function canDamageBoss(u: GameUpdate): boolean {
-  const boss = u.view.route.flat().find((c) => reg.enemy(c.defId).isBoss);
-  return !!boss && maxDamageVs(u, reg.enemy(boss.defId)) > 0;
+/** 攻撃を勧める敵が1体でもいるか */
+export function hasAttackTarget(u: GameUpdate): boolean {
+  return u.view.route.flat().some((c) => isAttackTarget(u, c.uid));
+}
+
+/** この手札の英雄を、今レベルアップ・転職させられるか（ボタンが手札に付くので、暗くしない） */
+export function canGrow(u: GameUpdate, uid: string): boolean {
+  return u.legal.options.some((o) => (o.action.type === "levelUp" || o.action.type === "changeClass") && o.action.uid === uid && !o.reason);
 }

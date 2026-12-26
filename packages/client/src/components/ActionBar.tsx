@@ -2,7 +2,7 @@ import { useState } from "react";
 import { findOption, reasonText, reg, useStore } from "../store.js";
 import { cardName, resistText, touchText } from "../text.js";
 import { t } from "../i18n.js";
-import { anyDefeatable, canDamageBoss, canDefeat } from "./tutorialGuide.js";
+import { canDefeat, hasAttackTarget } from "./tutorialGuide.js";
 
 /** 今の段階の説明と、今できる操作のボタン */
 export function ActionBar() {
@@ -84,7 +84,7 @@ export function ActionBar() {
     const hasEnemy = view.route.some((sq) => sq.length > 0);
     message = hasEnemy ? t("action.chooseWithEnemy") : t("action.chooseNoEnemy");
     // 倒せる敵（または削れるボス）がいるときは集落ボタンを暗くし、敵へ目を向ける
-    const visitDim = tutorial && hasEnemy && (anyDefeatable(update) || canDamageBoss(update));
+    const visitDim = tutorial && hasAttackTarget(update);
     buttons = (
       <button type="button" className={`primary${visitDim ? " tut-dim" : tutClass}`} onClick={() => send({ type: "chooseVillage" })}>
         {t("action.visit")}

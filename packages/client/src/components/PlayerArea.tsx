@@ -3,7 +3,7 @@ import { findOption, reasonText, reg, useStore } from "../store.js";
 import { battleEffectText, cardName, describeEffect, heroName } from "../text.js";
 import { t } from "../i18n.js";
 import { Card } from "./Card.js";
-import { canDefeat } from "./tutorialGuide.js";
+import { canDefeat, canGrow } from "./tutorialGuide.js";
 
 /** 場と手札 */
 export function PlayerArea() {
@@ -117,7 +117,7 @@ function HandCard({ card }: { card: CardInstance }) {
   const targetUid = view.turn?.action === "battle" ? view.turn.targetUid : null;
   const targetDef = targetUid ? view.route.flat().find((c) => c.uid === targetUid) : undefined;
   const battleCant = step === "battle" && !!targetDef && !reg.enemy(targetDef.defId).isBoss && !canDefeat(update, targetDef.uid);
-  const dimmed = tutorial && active && (battleCant || !onClick || reason !== null);
+  const dimmed = tutorial && active && !canGrow(update, card.uid) && (battleCant || !onClick || reason !== null);
 
   return (
     <Card

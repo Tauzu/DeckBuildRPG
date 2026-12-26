@@ -3,10 +3,10 @@ import type { GameUpdate } from "../connection.js";
 import { reg, useStore } from "../store.js";
 import { cardName, touchText } from "../text.js";
 import { t } from "../i18n.js";
-import { anyDefeatable, canDamageBoss, canDefeat } from "./tutorialGuide.js";
+import { canDefeat, hasAttackTarget } from "./tutorialGuide.js";
 
 /** 初めて出たときにダイアログでも見せる案内（操作の途中で出るものは除く） */
-const MODAL_KEYS = new Set(["start", "appear", "close", "boss", "villageBuy", "villageHero", "villageLevel", "battle", "battleBoss", "afterLevel"]);
+const MODAL_KEYS = new Set(["start", "appear", "cantWin", "close", "boss", "villageBuy", "villageHero", "villageLevel", "battle", "battleBoss", "afterLevel"]);
 
 export function TutorialHint() {
   const update = useStore((s) => s.update)!;
@@ -84,7 +84,7 @@ function currentHint(u: GameUpdate): { key: string; text: string } {
         return h("start", t("tut.start"));
       }
       // 倒せる敵がいないときは、攻撃を勧めず集落へ案内する（ボスは削れるなら攻撃が正解）
-      if (!anyDefeatable(u) && !(boss && canDamageBoss(u))) {
+      if (!hasAttackTarget(u)) {
         return h("cantWin", t("tut.cantWin"));
       }
       if (boss) {

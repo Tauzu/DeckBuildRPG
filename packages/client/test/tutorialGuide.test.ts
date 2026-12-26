@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anyDefeatable, canDefeat, maxDamageVs } from "../src/components/tutorialGuide.js";
+import { canDefeat, canGrow, hasAttackTarget, isAttackTarget, maxDamageVs } from "../src/components/tutorialGuide.js";
 import { reg } from "../src/store.js";
 import type { GameUpdate } from "../src/connection.js";
 
@@ -25,12 +25,12 @@ describe("チュートリアルの勝敗判定", () => {
   it("若者1人（物理1）ではゴブリン（生命力3）を倒せない", () => {
     const u = fakeUpdate(["hero_youth_0", "food_bread"], "enemy_goblin");
     expect(maxDamageVs(u, reg.enemy("enemy_goblin"))).toBe(1);
-    expect(anyDefeatable(u)).toBe(false);
+    expect(hasAttackTarget(u)).toBe(false);
   });
 
   it("騎士（物理3）ならゴブリンを倒せる", () => {
     const u = fakeUpdate(["hero_knight_1"], "enemy_goblin");
-    expect(anyDefeatable(u)).toBe(true);
+    expect(hasAttackTarget(u)).toBe(true);
   });
 
   it("食料がないと2人目は出せない", () => {
@@ -46,5 +46,33 @@ describe("チュートリアルの勝敗判定", () => {
     expect(canDefeat(u, uid)).toBe(false);
     (u.view.enemyDamage as Record<string, number>)[uid] = 2;
     expect(canDefeat(u, uid)).toBe(true);
+  });
+
+  it("ボスは倒せなくても、削れるなら攻撃を勧める", () => {
+    const u = fakeUpdate(["hero_youth_0"], "enemy_goblin_chief");
+    expect(isAttackTarget(u, u.view.route[0]![0]!.uid)).toBe(true);
+  });
+
+  it("ダメージを与えられない手札では、ボスにも攻撃を勧めない", () => {
+    const u = fakeUpdate(["food_bread"], "enemy_goblin_chief");
+    expect(isAttackTarget(u, u.view.route[0]![0]!.uid)).toBe(false);
+    expect(hasAttackTarget(u)).toBe(false);
+  });
+
+  it("選べない敵には、倒せる手札でも攻撃を勧めない", () => {
+    const u = fakeUpdate(["hero_knight_1"], "enemy_goblin");
+    (u.legal.options[0] as { reason: unknown }).reason = "blocked";
+    expect(hasAttackTarget(u)).toBe(false);
+  });
+
+  it("レベルアップ・転職できる手札だけを見分ける", () => {
+    const u = fakeUpdate(["hero_knight_1", "hero_youth_0"], "enemy_goblin");
+    const [knight, youth] = u.view.players[0]!.hand!;
+    (u.legal as { options: unknown[] }).options = [
+      { action: { type: "levelUp", uid: knight!.uid }, reason: null },
+      { action: { type: "changeClass", uid: youth!.uid, heroId: "knight" }, reason: "notEnoughExp" },
+    ];
+    expect(canGrow(u, knight!.uid)).toBe(true);
+    expect(canGrow(u, youth!.uid)).toBe(false);
   });
 });
