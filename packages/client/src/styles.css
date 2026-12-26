@@ -3308,23 +3308,26 @@ textarea {
   }
 }
 
-/* チュートリアルで次に押す場所の強調（無料ゲームnetのフィードバック対応 2026-12-26） */
-.tut-pulse {
+/* チュートリアル：対象を光らせるのではなく、それ以外を暗くする（2026-12-26 本人フィードバック） */
+.tut-pulse, .tut-focus {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
-  animation: tut-pulse 1.2s ease-in-out infinite;
 }
 .card-guide {
   outline: 3px solid var(--focus);
   outline-offset: 1px;
-  animation: tut-pulse 1.2s ease-in-out infinite;
 }
-@keyframes tut-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(255 213 79 / 0.0); }
-  50% { box-shadow: 0 0 0 6px rgb(255 213 79 / 0.45); }
+.card-dimmed, .tut-dim {
+  opacity: 0.42;
+  filter: saturate(0.45);
 }
-@media (prefers-reduced-motion: reduce) {
-  .tut-pulse, .card-guide { animation: none; }
+.card-dimmed:hover, .card-dimmed:focus-visible, .tut-dim:hover, .tut-dim:focus-visible {
+  opacity: 0.85;
+  filter: none;
+}
+.tutorial-hint p, .tutorial-modal p {
+  white-space: pre-line;
+  line-height: 1.65;
 }
 
 /* 掲載サイズ（最大1180×680、907×680想定）で主要操作にスクロールが要らないよう詰める */
