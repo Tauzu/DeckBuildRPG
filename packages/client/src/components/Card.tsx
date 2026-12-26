@@ -12,9 +12,9 @@ interface Props {
   onClick?: (() => void) | undefined;
   /** できない理由（あれば押せない表示にする） */
   disabledReason?: string | null | undefined;
-  highlight?: "target" | "selected" | "equip" | "guide" | undefined;
-  /** チュートリアルで、今の案内の対象でないカードを暗くする */
-  dimmed?: boolean;
+  highlight?: "target" | "selected" | "equip" | undefined;
+  /** チュートリアルの案内が、このカードを指すための名前 */
+  guideId?: string | undefined;
   /** 敵の生命力（ボスは人数で変わるため外から渡す） */
   hp?: number | undefined;
   /** 敵に残っているダメージ */
@@ -41,7 +41,7 @@ export function frozenText(state: FrozenState): string {
   return t(`frozen.${state}`);
 }
 
-export function Card({ defId, onClick, disabledReason, highlight, dimmed, hp, damage, frozen, guarded, small, animated, uid, hint, badge, children }: Props) {
+export function Card({ defId, onClick, disabledReason, highlight, guideId, hp, damage, frozen, guarded, small, animated, uid, hint, badge, children }: Props) {
   const def = reg.get(defId);
   const clickable = !!onClick && !disabledReason;
   const classes = [
@@ -52,7 +52,6 @@ export function Card({ defId, onClick, disabledReason, highlight, dimmed, hp, da
     clickable ? "card-clickable" : "",
     onClick && disabledReason ? "card-disabled" : "",
     highlight ? `card-${highlight}` : "",
-    dimmed ? "card-dimmed" : "",
     frozen ? "card-frozen" : "",
     guarded ? "card-guarded" : "",
   ]
@@ -68,6 +67,7 @@ export function Card({ defId, onClick, disabledReason, highlight, dimmed, hp, da
       <button
         type="button"
         className={classes}
+        data-guide={guideId}
         {...press.handlers}
         onClick={(e) => {
           // 長押しで詳細を開いたときは、指を離したときのクリックを無視する

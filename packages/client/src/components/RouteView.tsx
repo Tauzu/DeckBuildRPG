@@ -6,14 +6,12 @@ import { fortSprite, villageSprite } from "../art/sprites.js";
 import { StageBackdrop } from "../art/StageBackdrop.js";
 import { Card, frozenText, type FrozenState } from "./Card.js";
 import { t } from "../i18n.js";
-import { isAttackTarget } from "./tutorialGuide.js";
 
 export function RouteView() {
   const update = useStore((s) => s.update)!;
   const send = useStore((s) => s.send);
   const { view, legal } = update;
   const choosing = view.step.kind === "chooseAction" && legal.waitingForMe;
-  const tutorial = reg.stage(view.config.stageId).tutorial;
   const target = view.turn?.action === "battle" ? view.turn.targetUid : null;
   // 凍結・後退の対象を、進軍ルートの敵から選ぶ
   const picking = legal.waitingForMe && legal.selection?.kind === "target" ? legal.selection : null;
@@ -57,8 +55,8 @@ export function RouteView() {
                     damage={view.enemyDamage[c.uid]}
                     frozen={frozen}
                     guarded={guarded.has(c.uid)}
-                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : tutorial && choosing && isAttackTarget(update, c.uid) ? "guide" : undefined}
-                    dimmed={tutorial && choosing && !isAttackTarget(update, c.uid)}
+                    highlight={target === c.uid ? "target" : picking?.uids.includes(c.uid) ? "selected" : undefined}
+                    guideId={`card:${c.uid}`}
                     onClick={
                       picking
                         ? picking.uids.includes(c.uid)

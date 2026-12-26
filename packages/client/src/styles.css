@@ -988,30 +988,78 @@ h3 {
 }
 
 /* ---------- チュートリアルの案内 ---------- */
-.tutorial-hint {
-  border-color: var(--focus);
-  border-width: 2px;
-  padding: 8px 14px;
-}
-
-.tutorial-hint p {
-  margin: 4px 0 0;
-  line-height: 1.6;
-}
-
-.tutorial-hint-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.tutorial-hint-label {
-  font-weight: bold;
-  color: var(--accent);
-}
-
-.tutorial-hint-hidden {
+.tutorial-show {
   text-align: right;
+}
+
+/* 次に押す所だけを残して、画面全体を暗くする（穴の外側を、大きな影で塗る） */
+.guide-hole {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  outline: 3px solid var(--focus);
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 0.8);
+}
+
+.guide-tip {
+  position: fixed;
+  z-index: 9;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 16px));
+  padding: 10px 14px;
+  border-color: var(--focus);
+  pointer-events: none;
+}
+
+.guide-hole[hidden],
+.guide-tip[hidden] {
+  display: none;
+}
+
+.guide-tip p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.guide-tip-off {
+  display: block;
+  margin: 4px 0 0 auto;
+  padding: 2px 4px;
+  min-height: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  pointer-events: auto;
+}
+
+/* 案内つきの間は、その場面で使わないものを出さない */
+.game-guided .game-seed,
+.game-guided .sound-volume,
+.game-guided .action-message,
+.game-guided .exp-total,
+.game-guided .zone-sub,
+.guided-chooseAction .player-dock .zone:first-child,
+.guided-village .player-dock .zone:first-child,
+.guided-chooseAction .exp,
+.guided-battle .exp,
+.guided-village .route {
+  display: none;
+}
+
+.guided-chooseAction .player-dock,
+.guided-village .player-dock {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guided-chooseAction .player-dock .zone + .zone,
+.guided-village .player-dock .zone + .zone {
+  border-left: none;
+  padding-left: 0;
 }
 
 /* ---------- マルチプレイ ---------- */
@@ -2098,11 +2146,6 @@ button {
   .action-bar button {
     min-height: 40px;
     padding: 6px 12px;
-  }
-
-  .tutorial-hint p {
-    font-size: 12px;
-    margin: 4px 0 0;
   }
 
   /* 小さいカード：絵・名前・数字だけ。説明は長押しで見る */
@@ -3308,28 +3351,6 @@ textarea {
   }
 }
 
-/* チュートリアル：対象を光らせるのではなく、それ以外を暗くする（2026-12-26 本人フィードバック） */
-.tut-pulse, .tut-focus {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-.card-guide {
-  outline: 3px solid var(--focus);
-  outline-offset: 1px;
-}
-.card-dimmed, .tut-dim {
-  opacity: 0.42;
-  filter: saturate(0.45);
-}
-.card-dimmed:hover, .card-dimmed:focus-visible, .tut-dim:hover, .tut-dim:focus-visible {
-  opacity: 0.85;
-  filter: none;
-}
-.tutorial-hint p, .tutorial-modal p {
-  white-space: pre-line;
-  line-height: 1.65;
-}
-
 /* 掲載サイズ（最大1180×680、907×680想定）で主要操作にスクロールが要らないよう詰める */
 @media (max-height: 720px) and (min-width: 701px) {
   .game { padding: 4px 10px 10px; gap: 5px; }
@@ -3337,8 +3358,6 @@ textarea {
   .game-title { font-size: 15px; }
   .route-square { min-height: 104px; }
   .route-end-art { width: 40px; height: 40px; }
-  .tutorial-hint { padding: 5px 10px; }
-  .tutorial-hint p { line-height: 1.4; margin-top: 2px; }
   .action-bar { padding: 6px 10px; }
   .player-dock { padding-top: 3px; padding-bottom: 3px; }
   .stock-row { margin-bottom: 3px; }
@@ -3348,7 +3367,6 @@ textarea {
   .route-end { padding: 4px; }
   .exp-total, .action-help { display: none; }
   .action-bar button { min-height: 34px; padding: 4px 10px; }
-  .tutorial-hint-head { display: none; }
   .log { max-height: 180px; }
   .player-dock .zone h2 { font-size: 0.85rem; }
   .stock h2 { margin: 2px 0; font-size: 0.95rem; }

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { findOption, reasonText, reg, useStore } from "../store.js";
 import { cardName, resistText, touchText } from "../text.js";
 import { t } from "../i18n.js";
-import { canDefeat, hasAttackTarget } from "./tutorialGuide.js";
+import { useGuided } from "./TutorialHint.js";
+import { nextStep } from "./tutorialGuide.js";
 
 /** 今の段階の説明と、今できる操作のボタン */
 export function ActionBar() {
@@ -11,21 +12,18 @@ export function ActionBar() {
   const selectedWeapon = useStore((s) => s.selectedWeapon);
   const selectWeapon = useStore((s) => s.selectWeapon);
   const [missWarning, setMissWarning] = useState(false);
+  const guided = useGuided();
   const { view, legal, info } = update;
-  const tutorial = reg.stage(view.config.stageId).tutorial;
-  const tutClass = tutorial ? " tut-pulse" : "";
   const me = view.players.find((p) => p.id === view.viewerId)!;
   const step = view.step.kind;
   const myTurn = legal.waitingForMe && !legal.selection;
   const cancel = findOption(legal.options, (a) => a.type === "cancelAction");
   const cancelReason = reasonText(cancel);
-  const battleTurn = view.turn?.action === "battle" ? view.turn : null;
-  const battleTarget = battleTurn ? view.route.flat().find((c) => c.uid === battleTurn.targetUid) : undefined;
-  const battleCant = tutorial && step === "battle" && !!battleTarget && !reg.enemy(battleTarget.defId).isBoss && !canDefeat(update, battleTarget.uid);
   const cancelButton = (
     <button
       type="button"
-      className={`ghost${battleCant ? " tut-focus" : tutorial ? " tut-dim" : ""}`}
+      className="ghost"
+      data-guide="cancel"
       disabled={!!cancelReason}
       title={cancelReason ?? t("action.cancelTitle")}
       onClick={() => send({ type: "cancelAction" })}
@@ -83,10 +81,8 @@ export function ActionBar() {
   } else if (step === "chooseAction") {
     const hasEnemy = view.route.some((sq) => sq.length > 0);
     message = hasEnemy ? t("action.chooseWithEnemy") : t("action.chooseNoEnemy");
-    // 倒せる敵（または削れるボス）がいるときは集落ボタンを暗くし、敵へ目を向ける
-    const visitDim = tutorial && hasAttackTarget(update);
     buttons = (
-      <button type="button" className={`primary${visitDim ? " tut-dim" : tutClass}`} onClick={() => send({ type: "chooseVillage" })}>
+      <button type="button" className="primary" data-guide="visit" onClick={() => send({ type: "chooseVillage" })}>
         {t("action.visit")}
       </button>
     );
@@ -101,7 +97,7 @@ export function ActionBar() {
     buttons = (
       <>
         {cancelButton}
-        <button type="button" className={`primary${tutorial && legal.options.some((o) => o.action.type === "buy" && !o.reason) ? " tut-dim" : tutClass}`} onClick={() => send({ type: "endVisit" })}>
+        <button type="button" className="primary" data-guide="endVisit" onClick={() => send({ type: "endVisit" })}>
           {t("action.endVisit")}
         </button>
       </>
@@ -147,9 +143,15 @@ export function ActionBar() {
         )}
         <button
           type="button"
-          className={`primary danger${tutorial && p && p.prevDamage + p.total >= p.hp ? " tut-focus" : tutorial && battleCant ? " tut-dim" : ""}`}
+          className="primary danger"
+          data-guide="confirm"
           disabled={!!reasonText(confirm)}
-          onClick={() => (p && p.prevDamage + p.total < p.hp ? setMissWarning(true) : send({ type: "confirmAttack" }))}
+          onClick={() => {
+            // 案内が攻撃を勧めているとき（ボスを削る）は、確認を挟むと案内と食い違うので出さない
+            const advised = guided && nextStep(update, { selectedWeapon, classChangeFor: null })?.key === "battleBoss";
+            if (p && p.prevDamage + p.total < p.hp && !advised) setMissWarning(true);
+            else send({ type: "confirmAttack" });
+          }}
         >
           {t("action.confirm")}
         </button>
@@ -171,7 +173,7 @@ export function ActionBar() {
   } else if (step === "afterBattle") {
     message = t("action.afterBattle", { march: marchNote });
     buttons = (
-      <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "finishBattle" })}>
+      <button type="button" className="primary" data-guide="endTurn" onClick={() => send({ type: "finishBattle" })}>
         {t("action.endTurn")}
       </button>
     );

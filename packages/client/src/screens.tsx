@@ -16,7 +16,7 @@ import { OthersPanel } from "./components/OthersPanel.js";
 import { StampLayer } from "./components/StampLayer.js";
 import { SoundControls } from "./components/SoundControls.js";
 import { TurnTimer } from "./components/TurnTimer.js";
-import { TutorialHint } from "./components/TutorialHint.js";
+import { TutorialHint, TutorialToggle, useGuided } from "./components/TutorialHint.js";
 import { VillageStock } from "./components/VillageStock.js";
 import { isUnlocked, maxDangerFor, stageSelectUnlocked } from "./progress.js";
 import { isRemote, reg, useStore } from "./store.js";
@@ -231,6 +231,7 @@ export function GameScreen() {
   const online = useStore((s) => s.online);
   const remote = isRemote(conn);
   const phone = useIsPhone();
+  const guided = useGuided();
 
   useEffect(() => {
     if (!toast) return;
@@ -239,8 +240,9 @@ export function GameScreen() {
   }, [toast, clearToast]);
 
   if (!update) return null;
+  const step = update.view.step.kind;
   return (
-    <div className="game">
+    <div className={guided ? `game game-guided guided-${step}` : "game"}>
       <header className="game-header">
         <button type="button" className="ghost mini" onClick={() => go("title")}>
           {t("game.title")}
@@ -261,12 +263,15 @@ export function GameScreen() {
       <div className="game-sticky">
         <TurnTimer />
         <ActionBar />
-        <TutorialHint />
+        <TutorialToggle />
       </div>
       <RouteView />
       {/* 場と手札は進軍ルートのすぐ下に置く（画面の下に貼り付けると、在庫や戦闘の欄を隠してしまう） */}
       <PlayerArea />
-      {phone ? (
+      {/* 案内つきのチュートリアルでは、集落を訪れたときの在庫だけを出す（見る所を減らす） */}
+      {guided ? (
+        step === "village" && <VillageStock />
+      ) : phone ? (
         <MobilePanels />
       ) : (
         <div className="game-middle">
@@ -277,6 +282,7 @@ export function GameScreen() {
           </div>
         </div>
       )}
+      <TutorialHint />
       <PendingDialog />
       <Effects />
       <StampLayer />

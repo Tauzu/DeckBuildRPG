@@ -3,7 +3,6 @@ import { findOption, reasonText, reg, useStore } from "../store.js";
 import { battleEffectText, cardName, describeEffect, heroName } from "../text.js";
 import { t } from "../i18n.js";
 import { Card } from "./Card.js";
-import { canDefeat, canGrow } from "./tutorialGuide.js";
 
 /** 場と手札 */
 export function PlayerArea() {
@@ -112,13 +111,6 @@ function HandCard({ card }: { card: CardInstance }) {
   // 集落・撃破直後：レベルアップ・転職のボタン
   const extra = <GrowthButtons card={card} />;
 
-  // チュートリアル：案内の対象でない手札は暗くする（倒せない戦闘では手札全部）
-  const tutorial = reg.stage(view.config.stageId).tutorial;
-  const targetUid = view.turn?.action === "battle" ? view.turn.targetUid : null;
-  const targetDef = targetUid ? view.route.flat().find((c) => c.uid === targetUid) : undefined;
-  const battleCant = step === "battle" && !!targetDef && !reg.enemy(targetDef.defId).isBoss && !canDefeat(update, targetDef.uid);
-  const dimmed = tutorial && active && !canGrow(update, card.uid) && (battleCant || !onClick || reason !== null);
-
   return (
     <Card
       defId={card.defId}
@@ -127,7 +119,7 @@ function HandCard({ card }: { card: CardInstance }) {
       disabledReason={reason}
       hint={hint}
       highlight={selectedWeapon === card.uid ? "selected" : undefined}
-      dimmed={dimmed}
+      guideId={`card:${card.uid}`}
     >
       {extra}
     </Card>
@@ -175,7 +167,7 @@ function FieldCard({ card }: { card: CardInstance }) {
   ) : null;
 
   return (
-    <Card defId={card.defId} small animated={def.type === "hero"} onClick={onClick} disabledReason={reason} hint={hint} highlight={highlight} badge={badge}>
+    <Card defId={card.defId} small animated={def.type === "hero"} onClick={onClick} disabledReason={reason} hint={hint} highlight={highlight} badge={badge} guideId={`card:${card.uid}`}>
       {view.step.kind === "afterBattle" ? <GrowthButtons card={card} /> : null}
     </Card>
   );
@@ -209,6 +201,7 @@ function GrowthButtons({ card }: { card: CardInstance }) {
                   key={heroId}
                   type="button"
                   className="mini"
+                  data-guide={`class:${heroId}`}
                   disabled={!!r}
                   title={r ?? undefined}
                   onClick={() => send({ type: "changeClass", uid: card.uid, heroId })}
@@ -225,6 +218,7 @@ function GrowthButtons({ card }: { card: CardInstance }) {
           <button
             type="button"
             className="mini"
+            data-guide={`grow:${card.uid}`}
             disabled={!any}
             title={any ? undefined : (reasonText(first) ?? undefined)}
             onClick={() => setClassChange(card.uid)}
@@ -239,6 +233,7 @@ function GrowthButtons({ card }: { card: CardInstance }) {
         <button
           type="button"
           className="mini"
+          data-guide={`grow:${card.uid}`}
           disabled={!!r}
           title={r ?? undefined}
           onClick={() => send({ type: "levelUp", uid: card.uid })}

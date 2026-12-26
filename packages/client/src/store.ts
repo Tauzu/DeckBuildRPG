@@ -53,8 +53,6 @@ interface Store {
   hideHints: boolean;
   /** 画面の言語 */
   lang: Lang;
-  /** チュートリアルで、ダイアログで見せ終えた案内の種類 */
-  seenHints: string[];
 
   // マルチプレイ
   /** 入っているルーム。入っていなければ null */
@@ -95,7 +93,6 @@ interface Store {
   setHideHints(hide: boolean): void;
   /** 言語を変える（画面は作り直される） */
   changeLang(lang: Lang): void;
-  markHintSeen(key: string): void;
   go(screen: Screen): void;
   send(action: Action): void;
   selectWeapon(uid: string | null): void;
@@ -292,7 +289,6 @@ export const useStore = create<Store>()((set, get) => {
       review: addToReview(emptyReview(), first),
       turnDeadline: first.timeLeftMs != null ? Date.now() + first.timeLeftMs : null,
       unlockedNow: [],
-      seenHints: [],
       fx: [],
     });
     const withSeen = addSeen(get().progress, visibleDefIds(first.view));
@@ -391,7 +387,6 @@ export const useStore = create<Store>()((set, get) => {
     unlockedNow: [],
     hideHints: loadHideHints(),
     lang: getLang(),
-    seenHints: [],
     room: null,
     myId: null,
     online: false,
@@ -445,10 +440,6 @@ export const useStore = create<Store>()((set, get) => {
     setHideHints(hide) {
       saveHideHints(hide);
       set({ hideHints: hide });
-    },
-
-    markHintSeen(key) {
-      set((s) => ({ seenHints: s.seenHints.includes(key) ? s.seenHints : [...s.seenHints, key] }));
     },
 
     go(screen) {
