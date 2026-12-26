@@ -2,6 +2,7 @@ import { useState } from "react";
 import { findOption, reasonText, reg, useStore } from "../store.js";
 import { cardName, resistText, touchText } from "../text.js";
 import { t } from "../i18n.js";
+import { anyDefeatable, canDamageBoss, canDefeat } from "./tutorialGuide.js";
 
 /** 今の段階の説明と、今できる操作のボタン */
 export function ActionBar() {
@@ -18,10 +19,13 @@ export function ActionBar() {
   const myTurn = legal.waitingForMe && !legal.selection;
   const cancel = findOption(legal.options, (a) => a.type === "cancelAction");
   const cancelReason = reasonText(cancel);
+  const battleTurn = view.turn?.action === "battle" ? view.turn : null;
+  const battleTarget = battleTurn ? view.route.flat().find((c) => c.uid === battleTurn.targetUid) : undefined;
+  const battleCant = tutorial && step === "battle" && !!battleTarget && !reg.enemy(battleTarget.defId).isBoss && !canDefeat(update, battleTarget.uid);
   const cancelButton = (
     <button
       type="button"
-      className="ghost"
+      className={`ghost${battleCant ? " tut-focus" : tutorial ? " tut-dim" : ""}`}
       disabled={!!cancelReason}
       title={cancelReason ?? t("action.cancelTitle")}
       onClick={() => send({ type: "cancelAction" })}
@@ -79,8 +83,10 @@ export function ActionBar() {
   } else if (step === "chooseAction") {
     const hasEnemy = view.route.some((sq) => sq.length > 0);
     message = hasEnemy ? t("action.chooseWithEnemy") : t("action.chooseNoEnemy");
+    // 倒せる敵（または削れるボス）がいるときは集落ボタンを暗くし、敵へ目を向ける
+    const visitDim = tutorial && hasEnemy && (anyDefeatable(update) || canDamageBoss(update));
     buttons = (
-      <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "chooseVillage" })}>
+      <button type="button" className={`primary${visitDim ? " tut-dim" : tutClass}`} onClick={() => send({ type: "chooseVillage" })}>
         {t("action.visit")}
       </button>
     );
@@ -95,7 +101,7 @@ export function ActionBar() {
     buttons = (
       <>
         {cancelButton}
-        <button type="button" className={`primary${tutClass}`} onClick={() => send({ type: "endVisit" })}>
+        <button type="button" className={`primary${tutorial && legal.options.some((o) => o.action.type === "buy" && !o.reason) ? " tut-dim" : tutClass}`} onClick={() => send({ type: "endVisit" })}>
           {t("action.endVisit")}
         </button>
       </>
@@ -141,7 +147,7 @@ export function ActionBar() {
         )}
         <button
           type="button"
-          className={`primary danger${tutorial && p && p.prevDamage + p.total >= p.hp ? " tut-pulse" : ""}`}
+          className={`primary danger${tutorial && p && p.prevDamage + p.total >= p.hp ? " tut-focus" : tutorial && battleCant ? " tut-dim" : ""}`}
           disabled={!!reasonText(confirm)}
           onClick={() => (p && p.prevDamage + p.total < p.hp ? setMissWarning(true) : send({ type: "confirmAttack" }))}
         >
