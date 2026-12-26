@@ -24,7 +24,7 @@ export const ja = {
   "title.rules": "遊び方",
   "title.feedback": "感想を送る",
   "title.support": "作者を応援する",
-  "title.privacy": "遊ばれた回数だけを数えています（Cookie・個人の情報は使いません）",
+  "title.privacy": "遊ばれた回数と進み具合だけを数えています（Cookie・個人の情報は使いません）",
 
   // 操作できないときの理由
   "error.GAME_OVER": "ゲームは終了しています",

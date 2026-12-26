@@ -8,6 +8,8 @@ describe("遊ばれた数を数える", () => {
     expect(eventPath({ type: "open" })).toEqual({ path: "/", title: "開いた", event: false });
     expect(eventPath({ type: "start", mode: "online", stageId: "s2", danger: 3, players: 2 }).path).toBe("start/online/s2/d3/2p");
     expect(eventPath({ type: "finish", mode: "solo", stageId: "s1", danger: 0, outcome: "win" }).path).toBe("finish/solo/s1/d0/win");
+    expect(eventPath({ type: "tutorialTurn", turn: 3 }).path).toBe("tutorial/turn/3");
+    expect(eventPath({ type: "tutorialTurn", turn: 40 }).path).toBe("tutorial/turn/15");
   });
   it("公開先では送り先のアドレスを作る", () => {
     const url = new URL(countUrl(BASE, "foodie-quest.onrender.com", { type: "start", mode: "solo", stageId: "s1", danger: 0, players: 1 }, "", 0.5)!);

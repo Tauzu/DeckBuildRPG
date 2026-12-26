@@ -209,7 +209,13 @@ export const useStore = create<Store>()((set, get) => {
     if (first.view.turnCount === 1 && !first.view.result) {
       count({ type: "start", mode, stageId: config.stageId, danger: config.danger, players: config.playerCount });
     }
+    const tutorial = !!reg.stage(config.stageId).tutorial;
+    let countedTurn = first.view.turnCount;
     unsubscribe = conn.subscribe((u) => {
+      if (tutorial && !u.view.result && u.view.turnCount > countedTurn) {
+        countedTurn = u.view.turnCount;
+        count({ type: "tutorialTurn", turn: countedTurn });
+      }
       if (u.error) {
         playSfx("error");
         set({ update: u, toast: u.error });

@@ -26,7 +26,7 @@ export const en: Messages = {
   "title.rules": "How to Play",
   "title.feedback": "Send Feedback",
   "title.support": "Support the Developer",
-  "title.privacy": "We only count plays (no cookies, no personal data)",
+  "title.privacy": "We only count plays and progress (no cookies, no personal data)",
 
   "error.GAME_OVER": "The game is over",
   "error.NOT_YOUR_TURN": "It's not your turn",

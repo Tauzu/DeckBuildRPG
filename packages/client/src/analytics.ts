@@ -6,6 +6,8 @@ import { GOATCOUNTER_URL } from "./links.js";
 export type CountEvent =
   | { type: "open" }
   | { type: "start"; mode: "solo" | "online"; stageId: string; danger: number; players: number }
+  /** チュートリアルで、その手番に着いた（どこでやめたかを見る） */
+  | { type: "tutorialTurn"; turn: number }
   | { type: "finish"; mode: "solo" | "online"; stageId: string; danger: number; outcome: "win" | "lose" };
 
 /** 出来事を、GoatCounter に送るパスと題名にする */
@@ -19,6 +21,11 @@ export function eventPath(e: CountEvent): { path: string; title: string; event: 
         title: `遊び始めた（${e.mode === "solo" ? "1人" : "協力"}）`,
         event: true,
       };
+    case "tutorialTurn": {
+      // 長引いたゲームで種類が増えすぎないように、15手番から先はまとめる
+      const turn = Math.min(e.turn, 15);
+      return { path: `tutorial/turn/${turn}`, title: `チュートリアルの${turn}手番に着いた`, event: true };
+    }
     case "finish":
       return {
         path: `finish/${e.mode}/${e.stageId}/d${e.danger}/${e.outcome}`,

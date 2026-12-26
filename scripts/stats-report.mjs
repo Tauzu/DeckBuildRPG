@@ -41,7 +41,7 @@ export function lastReportedDay(bodies) {
 
 /** stats/hits の行から、開いた・遊び始めた・最後まで遊んだ の数をまとめる */
 export function summarize(hits) {
-  const s = { open: 0, start: 0, startSolo: 0, startOnline: 0, finish: 0, win: 0, lose: 0, stages: {} };
+  const s = { open: 0, start: 0, startSolo: 0, startOnline: 0, finish: 0, win: 0, lose: 0, stages: {}, tutorialTurns: {} };
   for (const h of hits) {
     const path = h.path.replace(/^\//, "");
     const n = h.count ?? 0;
@@ -54,6 +54,8 @@ export function summarize(hits) {
       const stage = parts[2] ?? "?";
       s.stages[stage] ??= { start: 0, win: 0, lose: 0 };
       s.stages[stage].start += n;
+    } else if (parts[0] === "tutorial" && parts[1] === "turn") {
+      s.tutorialTurns[parts[2]] = (s.tutorialTurns[parts[2]] ?? 0) + n;
     } else if (parts[0] === "finish") {
       s.finish += n;
       const stage = parts[2] ?? "?";
@@ -85,6 +87,9 @@ export function toMarkdown(day, s, refs, total = null, notes = []) {
     lines.push("", "| ステージ | 遊び始めた | 勝ち | 負け |", "|---|---|---|---|");
     for (const [id, v] of stages) lines.push(`| ${id} | ${v.start} | ${v.win} | ${v.lose} |`);
   }
+  // 1手番目は「遊び始めた」と同じなので、送っていない
+  const turns = Object.entries(s.tutorialTurns).sort(([a], [b]) => a - b);
+  if (turns.length > 0) lines.push("", "チュートリアルで着いた手番：" + turns.map(([t, n]) => `${t}手番 ${n}人`).join("、"));
   if (refs && refs.length > 0) {
     lines.push("", "どこから来たか：" + refs.map((r) => `${r.name || "（直接）"} ${r.count}`).join("、"));
   }
