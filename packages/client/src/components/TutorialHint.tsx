@@ -102,7 +102,7 @@ export function TutorialHint() {
   );
 }
 
-/** 対象が画面の外や、上に固定した欄の下にあれば、見える所まで動かす */
+/** 対象が画面の外や、上に固定した欄の下、場・手札の欄の横にはみ出した所にあれば、見える所まで動かす */
 function revealTarget(el: HTMLElement) {
   const sticky = document.querySelector(".game-sticky");
   if (sticky?.contains(el)) return;
@@ -110,5 +110,8 @@ function revealTarget(el: HTMLElement) {
   const top = sticky?.getBoundingClientRect().bottom ?? 0;
   if (r.top < top + PAD || r.bottom > innerHeight - PAD || r.left < 0 || r.right > innerWidth) {
     el.scrollIntoView({ block: "center", inline: "center" });
+  } else {
+    // 画面の中でも、横にスクロールする欄（場・手札）からはみ出していることがある。見えていれば何も動かない
+    el.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 }
